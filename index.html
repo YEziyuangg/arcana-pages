@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCANA · 命运之馆 — 二十张牌的入口</title>
+<style>
+:root{
+  --gold:#c9a86a; --gold-b:#ecd39a; --gold-d:#8a7040;
+  --cream:#f3e9d2; --ink:#e6ddc9; --night:#0b0806; --night2:#12100a;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+
+/* ---------- 星空背景（常驻） ---------- */
+#sky{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(1200px 800px at 50% 120%, #1a130a 0%, transparent 60%),
+  radial-gradient(900px 600px at 80% -10%, #171208 0%, transparent 55%),
+  var(--night)}
+.star{position:absolute;border-radius:50%;background:#e8d9a8;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+@keyframes floatUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+
+/* ---------- 幕管理 ---------- */
+.act{position:fixed;inset:0;z-index:2;display:none}
+.act.show{display:block}
+
+/* ---------- 返回按钮 ---------- */
+#backBtn{position:fixed;top:22px;left:22px;z-index:40;display:none;align-items:center;gap:8px;background:rgba(11,8,6,.65);border:1px solid rgba(201,168,106,.55);color:var(--gold-b);font-family:var(--serif);font-size:13px;letter-spacing:.25em;text-indent:.1em;padding:9px 18px 9px 14px;cursor:pointer;border-radius:2px;transition:all .35s;backdrop-filter:blur(4px)}
+#backBtn:hover{background:rgba(201,168,106,.15);box-shadow:0 0 18px rgba(201,168,106,.3)}
+#backBtn svg{width:14px;height:14px}
+#backBtn.show{display:inline-flex}
+
+/* ---------- 第一幕：序幕 ---------- */
+#act1 .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.moon{width:64px;height:64px;margin-bottom:26px;opacity:0;animation:floatUp 1.6s .2s ease both}
+#act1 h1{font-size:clamp(34px,6vw,58px);letter-spacing:.35em;color:var(--gold-b);font-weight:400;text-indent:.35em;opacity:0;animation:floatUp 1.8s .6s ease both;text-shadow:0 0 30px rgba(201,168,106,.35)}
+#act1 .sub{margin-top:18px;font-size:clamp(14px,2vw,19px);letter-spacing:.5em;text-indent:.5em;color:#a68d55;opacity:0;animation:floatUp 1.8s 1.1s ease both}
+.divider{width:220px;height:1px;margin:30px 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;animation:floatUp 1.6s 1.4s ease both}
+#act1 .quote{font-size:14px;color:#7d6a45;letter-spacing:.2em;line-height:2;opacity:0;animation:floatUp 1.8s 1.7s ease both}
+#act1 .hint{position:absolute;bottom:7vh;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.3em;color:#8a7040;opacity:0;animation:breath 2.6s 2.4s ease-in-out infinite}
+@keyframes breath{0%{opacity:.25}50%{opacity:.9}100%{opacity:.25}}
+#enter{margin-top:44px;background:none;border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:15px;letter-spacing:.4em;text-indent:.4em;padding:13px 42px;cursor:pointer;border-radius:2px;opacity:0;animation:floatUp 1.6s 2s ease both;transition:all .4s}
+#enter:hover{background:rgba(201,168,106,.12);box-shadow:0 0 24px rgba(201,168,106,.25);letter-spacing:.5em}
+
+/* ---------- 第二幕：直线摊牌 ---------- */
+#act2 .table{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#act2 .label{position:absolute;top:10vh;left:0;right:0;text-align:center;font-size:15px;letter-spacing:.5em;text-indent:.5em;color:var(--gold);opacity:0;animation:floatUp 1.4s .3s ease both}
+#row{position:relative;display:flex;gap:0;align-items:center;justify-content:center}
+.cardwrap{width:min(6.4vw,64px);aspect-ratio:2/3.35;position:relative;perspective:900px;opacity:0;transform:translateY(-40vh) scale(.5);animation:drop .9s cubic-bezier(.25,.8,.25,1) forwards}
+@keyframes drop{to{opacity:1;transform:translateY(0) scale(1)}}
+.cardinner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.35,.7,.3,1)}
+.cardwrap:hover .cardinner{transform:rotateY(180deg) translateY(-10px)}
+.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.back-face{border:1px solid rgba(201,168,106,.55)}
+.front-face{transform:rotateY(180deg);border:1px solid rgba(201,168,106,.7);background:var(--cream)}
+.nameplate{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(11,8,6,.88) 40%);padding:16px 4px 6px;text-align:center}
+.nameplate .num{font-size:.55em;color:var(--gold-b);letter-spacing:.15em;display:block}
+.nameplate .nm{font-size:.62em;color:var(--ink);letter-spacing:.1em}
+.cardwrap:hover .face.front-face{box-shadow:0 0 22px rgba(201,168,106,.45)}
+
+/* ---------- 第三幕：牌墙 ---------- */
+#act3{overflow-y:auto;overflow-x:hidden}
+#act3 .head{position:sticky;top:0;z-index:5;padding:26px 0 14px;text-align:center;background:linear-gradient(var(--night) 55%,transparent);pointer-events:none}
+#act3 .head h2{font-size:clamp(20px,3vw,30px);letter-spacing:.4em;text-indent:.4em;color:var(--gold-b);font-weight:400;text-shadow:0 0 24px rgba(201,168,106,.3)}
+#act3 .head p{margin-top:8px;font-size:12px;letter-spacing:.35em;color:#8a7040}
+#wall{max-width:1280px;margin:0 auto;padding:20px 4vw 10vh;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,26px)}
+.wcard{aspect-ratio:2/3.35;position:relative;perspective:1100px;cursor:pointer;opacity:0;transform:translateY(30px);animation:riseIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes riseIn{to{opacity:1;transform:none}}
+.winner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.35,.7,.3,1)}
+.wcard:hover .winner{transform:rotateY(180deg) translateY(-10px) scale(1.04)}
+.wface{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.wface img{width:100%;height:100%;object-fit:cover;display:block}
+.wback{border:1px solid rgba(201,168,106,.5)}
+.wfront{transform:rotateY(180deg);border:1px solid rgba(201,168,106,.75);background:var(--cream)}
+.wcard:hover .wfront{box-shadow:0 0 26px rgba(201,168,106,.5)}
+.wname{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(11,8,6,.9) 45%);padding:20px 6px 8px;text-align:center}
+.wname .num{display:block;font-size:11px;color:var(--gold-b);letter-spacing:.2em}
+.wname .nm{font-size:14px;color:var(--ink);letter-spacing:.15em}
+.wtag{position:absolute;top:8px;left:8px;font-size:10px;letter-spacing:.15em;color:var(--gold-b);background:rgba(11,8,6,.72);border:1px solid rgba(201,168,106,.45);border-radius:3px;padding:3px 7px}
+#act3 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
+
+/* ---------- 翻牌转场遮罩 ---------- */
+#veil{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(20,14,6,.9),rgba(5,3,1,.98));transition:opacity .5s}
+#veil.on{opacity:1}
+#veil .vmsg{position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--gold-b);font-size:18px;letter-spacing:.5em;text-indent:.5em;animation:breath 1.8s ease-in-out infinite}
+
+@media (max-width:900px){
+  #wall{grid-template-columns:repeat(3,1fr)}
+  .cardwrap{width:8.5vw}
+}
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+
+<button id="backBtn" aria-label="返回上一页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#ecd39a" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg>
+  返 回
+</button>
+
+<!-- 第一幕 · 序幕 -->
+<section id="act1" class="act show">
+  <div class="inner">
+    <h1>ARCANA · 命运之馆</h1>
+    <p class="sub">二 十 张 牌 · 二 十 个 命 运 入 口</p>
+    <div class="divider"></div>
+    <p class="quote">每一张牌，都是一个正在发生的故事。<br>翻开它，走进去。</p>
+    <button id="enter">启 程</button>
+  </div>
+  <p class="hint">— 点击任意卡牌，进入它的故事 —</p>
+</section>
+
+<!-- 第二幕 · 直线摊牌 -->
+<section id="act2" class="act">
+  <p class="label">洗 牌 · 摊 开 命 运</p>
+  <div class="table"><div id="row"></div></div>
+  <p class="hint" style="position:absolute;bottom:6vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;color:#8a7040">悬停可翻看卡面 · 点击任意一张进入</p>
+</section>
+
+<!-- 第三幕 · 牌墙 -->
+<section id="act3" class="act">
+  <div class="head">
+    <h2>选 择 你 的 命 运</h2>
+    <p>每 张 牌 都 完 整 展 示 · 点 击 进 入 它 的 世 界</p>
+  </div>
+  <div id="wall"></div>
+  <p class="foot">ARCANA · 命运之馆</p>
+</section>
+
+<div id="veil"><p class="vmsg">命 运 正 在 翻 开</p></div>
+
+<script>
+/* ================= 数据 ================= */
+const CARDS=[
+ {num:"0",   nm:"愚者",    img:"assets/00-愚者.jpg",        link:"cards/00-愚者.html"},
+ {num:"I",   nm:"魔术师",  img:"assets/01-魔术师.jpg",      link:"https://4mmtk0wcyuff6.doubao.link/app/app_17k4a1na54n",ext:true},
+ {num:"III", nm:"女皇",    img:"assets/03-女皇.jpg",        link:"cards/03-女皇.html"},
+ {num:"IV",  nm:"皇帝",    img:"assets/04-皇帝.jpg",        link:"cards/04-皇帝.html"},
+ {num:"V",   nm:"教皇",    img:"assets/05-教皇.jpg",        link:"cards/05-教皇.html"},
+ {num:"VI",  nm:"恋人",    img:"assets/06-恋人.jpg",        link:"cards/06-恋人.html"},
+ {num:"VII", nm:"战车",    img:"assets/07-战车.jpg",        link:"cards/07-战车.html"},
+ {num:"IX",  nm:"隐者",    img:"assets/09-隐者.jpg",        link:"cards/09-隐者.html"},
+ {num:"X",   nm:"命运之轮",img:"assets/10-命运之轮.jpg",    link:"cards/10-命运之轮.html"},
+ {num:"XI",  nm:"正义",    img:"assets/11-正义.jpg",        link:"cards/11-正义.html"},
+ {num:"XII", nm:"倒吊人",  img:"assets/12-倒吊人.jpg",      link:"cards/12-倒吊人.html"},
+ {num:"XIII",nm:"死神",    img:"assets/13-死神.jpg",        link:"cards/13-死神.html",tag:"梦境博物馆"},
+ {num:"XIV", nm:"节制",    img:"assets/14-节制.jpg",        link:"cards/14-节制.html"},
+ {num:"XV",  nm:"恶魔",    img:"assets/15-恶魔.jpg",        link:"cards/15-恶魔.html",tag:"梦境博物馆"},
+ {num:"XVI", nm:"高塔",    img:"assets/16-高塔.jpg",        link:"cards/16-高塔.html"},
+ {num:"XVII",nm:"星星",    img:"assets/17-星星.jpg",        link:"cards/17-星星.html"},
+ {num:"XVIII",nm:"月亮",   img:"assets/18-月亮.jpg",        link:"cards/18-月亮.html"},
+ {num:"XIX", nm:"太阳",    img:"assets/19-太阳.jpg",        link:"cards/19-太阳.html"},
+ {num:"XX",  nm:"审判",    img:"assets/20-审判.jpg",        link:"cards/20-审判.html"},
+ {num:"XXI", nm:"世界",    img:"assets/21-世界.jpg",        link:"cards/21-世界.html"},
+];
+
+/* ================= 星空 ================= */
+(function(){
+  const sky=document.getElementById('sky');
+  const n=110, frag=document.createDocumentFragment();
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const r=Math.random()*1.6+.4;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${r}px;height:${r}px;animation-delay:${(Math.random()*3).toFixed(1)}s;animation-duration:${(1.6+Math.random()*2.4).toFixed(1)}s`;
+    frag.appendChild(s);
+  }
+  sky.appendChild(frag);
+})();
+
+/* ================= 卡背 ================= */
+const BACK_IMG="assets/card-back.jpg";
+
+/* ================= 第二幕：直线摊牌 ================= */
+function buildRow(){
+  const row=document.getElementById('row');
+  row.innerHTML='';
+  CARDS.forEach((c,i)=>{
+    const w=document.createElement('div');
+    w.className='cardwrap';
+    w.style.animationDelay=(i*0.09)+'s';
+    w.innerHTML=
+     `<div class="cardinner">
+        <div class="face back-face"><img src="${BACK_IMG}" alt="牌背"></div>
+        <div class="face front-face"><img src="${c.img}" alt="${c.nm}">
+          <div class="nameplate"><span class="num">${c.num}</span><span class="nm">${c.nm}</span></div>
+        </div>
+      </div>`;
+    w.addEventListener('click',()=>openCard(c));
+    row.appendChild(w);
+  });
+}
+
+/* ================= 第三幕：牌墙 ================= */
+function buildWall(){
+  const wall=document.getElementById('wall');
+  wall.innerHTML='';
+  CARDS.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='wcard';
+    d.style.animationDelay=(i*0.08)+'s';
+    d.innerHTML=
+     `<div class="winner">
+        <div class="wface wback"><img src="${BACK_IMG}" alt="牌背"></div>
+        <div class="wface wfront"><img src="${c.img}" alt="${c.nm}">
+          ${c.tag?`<span class="wtag">${c.tag}</span>`:''}
+          <div class="wname"><span class="num">${c.num}</span><span class="nm">${c.nm}</span></div>
+        </div>
+      </div>`;
+    d.addEventListener('click',()=>openCard(c));
+    wall.appendChild(d);
+  });
+}
+
+/* ================= 鉴赏页（正义） ================= */
+function openGallery(g){
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${g.num} · ${g.nm} — 鉴赏</title>
+  <style>body{margin:0;background:#0b0806;color:#e6ddc9;font-family:"Songti SC","STSong",Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:26px;padding:40px 20px}
+  img{width:min(360px,80vw);border-radius:10px;border:1px solid rgba(201,168,106,.6);box-shadow:0 0 50px rgba(201,168,106,.25)}
+  h1{font-size:26px;letter-spacing:.4em;color:#ecd39a;font-weight:400}
+  p{max-width:520px;text-align:center;line-height:2.1;color:#c8b98f;font-size:15px;letter-spacing:.1em}
+  a{color:#c9a86a;font-size:13px;letter-spacing:.3em;text-decoration:none;border:1px solid rgba(201,168,106,.5);padding:10px 26px;border-radius:2px;transition:all .3s}
+  a:hover{background:rgba(201,168,106,.12)}</style></head><body>
+  <h1>${g.nm}</h1><img src="../${g.img}"><p>${g.text}</p>
+  <a href="../index.html">← 回 到 命 运 之 馆</a></body></html>`);
+  win.document.close();
+}
+
+/* ================= 打开卡牌 ================= */
+function openCard(c){
+  const veil=document.getElementById('veil');
+  veil.classList.add('on');
+  setTimeout(()=>{
+    if(c.link.startsWith('gallery:')){openGallery(GALLERY[c.link.slice(8)]);veil.classList.remove('on');return}
+    window.open(c.link,'_blank');
+    setTimeout(()=>veil.classList.remove('on'),350);
+  },600);
+}
+
+/* ================= 幕切换 ================= */
+let stage=1;
+let autoTimer=null;
+const backBtn=document.getElementById('backBtn');
+function showBack(txt){
+  backBtn.querySelector('svg').style.display=txt?'none':'';
+  backBtn.childNodes[backBtn.childNodes.length-1].textContent=txt||'返 回';
+  backBtn.classList.add('show');
+}
+function hideBack(){backBtn.classList.remove('show')}
+
+document.getElementById('enter').addEventListener('click',()=>{
+  stage=2;
+  document.getElementById('act1').classList.remove('show');
+  const a2=document.getElementById('act2');
+  a2.classList.add('show');
+  buildRow();
+  showBack();
+  // 摊牌完毕后停留数秒，自动进入牌墙（也可点击任意牌直接进入）
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(()=>{ if(stage===2) toWall(); }, CARDS.length*90+5200);
+});
+function toWall(){
+  stage=3;
+  document.getElementById('act2').classList.remove('show');
+  const a3=document.getElementById('act3');
+  a3.classList.add('show');
+  buildWall();
+  a3.scrollTop=0;
+  showBack('回 到 序 幕');
+}
+document.getElementById('act2').addEventListener('click',e=>{
+  if(e.target.classList.contains('table')||e.target.classList.contains('label')) toWall();
+});
+
+/* ================= 返回按钮 ================= */
+backBtn.addEventListener('click',()=>{
+  if(stage===3){
+    // 牌墙 → 回到摊牌幕（重播摊牌动画）
+    stage=2;
+    document.getElementById('act3').classList.remove('show');
+    const a2=document.getElementById('act2');
+    a2.classList.add('show');
+    buildRow();
+    showBack();
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(()=>{ if(stage===2) toWall(); }, CARDS.length*90+5200);
+  }else if(stage===2){
+    // 摊牌 → 回到序幕
+    stage=1;
+    clearTimeout(autoTimer);
+    document.getElementById('act2').classList.remove('show');
+    document.getElementById('act1').classList.add('show');
+    hideBack();
+  }
+});
+</script>
+</body>
+</html>
