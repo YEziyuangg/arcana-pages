@@ -93,24 +93,24 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 
 /* ---------- 21 选 3 ---------- */
 #chosenRow{display:flex;gap:18px;justify-content:center;margin-bottom:22px;min-height:120px}
-.chSlot{width:76px;aspect-ratio:2/3.35;border:1px dashed rgba(201,168,106,.45);border-radius:7px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:all .35s}
+.chSlot{width:112px;aspect-ratio:2/3.35;border:1px dashed rgba(201,168,106,.45);border-radius:9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:all .35s}
 .chSlot.filled{border-style:solid;border-color:rgba(201,168,106,.75);background:rgba(20,15,8,.6);cursor:pointer}
 .chSlot.filled:hover{border-color:var(--gold-b);box-shadow:0 0 16px rgba(201,168,106,.3)}
 .chSlot img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;border-radius:5px}
-.chSlot .slotLbl{font-size:10px;color:#8a7040;letter-spacing:.15em;text-align:center;line-height:1.6}
-.chSlot .slotPos{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold-b);letter-spacing:.1em;background:var(--night);padding:1px 8px;border:1px solid rgba(201,168,106,.5);border-radius:8px;white-space:nowrap}
+.chSlot .slotLbl{font-size:11px;color:#8a7040;letter-spacing:.2em;text-align:center;line-height:1.6}
+.chSlot .slotPos{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--gold-b);letter-spacing:.3em;text-indent:.3em;background:var(--night);padding:2px 14px;border:1px solid rgba(201,168,106,.5);border-radius:10px;white-space:nowrap}
 .chSlot .undo{position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;background:#3a2c14;border:1px solid var(--gold);color:var(--gold-b);font-size:12px;line-height:20px;text-align:center;cursor:pointer;font-family:var(--serif)}
 #pickProg{font-size:13px;color:var(--gold);letter-spacing:.3em;margin-bottom:16px}
-#pickScroller{width:100%;max-width:1180px;overflow-x:auto;overflow-y:hidden;padding:14px 8px 18px;scrollbar-width:thin;scrollbar-color:var(--gold-d) transparent}
-#pickScroller::-webkit-scrollbar{height:6px}
-#pickScroller::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px}
+#pickScroller{width:100%;max-width:1180px;overflow-x:auto;overflow-y:hidden;padding:14px 8px 18px;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+#pickScroller.dragging{cursor:grabbing}
+#pickScroller::-webkit-scrollbar{display:none}
 #pickHint{font-size:11px;color:#6e5c39;letter-spacing:.25em;margin-bottom:8px}
 #pickRow{display:flex;gap:9px;width:max-content;margin:0 auto}
 .slot{width:58px;aspect-ratio:2/3.35;position:relative;perspective:700px;cursor:pointer;flex:none}
 .slotInner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
 .slot.open .slotInner{transform:rotateY(180deg)}
 .sface{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.sface img{width:100%;height:100%;object-fit:cover;display:block}
+.sface img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-drag:none}
 .sback{border:1px solid rgba(201,168,106,.55);transition:all .25s}
 .slot:not(.locked):not(.taken):hover .sback{border-color:var(--gold-b);box-shadow:0 0 14px rgba(201,168,106,.4);transform:translateY(-4px)}
 .slot.taken{opacity:.28;filter:grayscale(.7);cursor:default}
@@ -702,7 +702,7 @@ function openPickPhase(){
   for(let k=0;k<3;k++){
     const d=document.createElement('div');
     d.className='chSlot';d.dataset.k=k;
-    d.innerHTML='<span class="slotPos">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
+    d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
     d.addEventListener('click',()=>{
       if(!d.classList.contains('filled'))return;
       const pos=parseInt(d.dataset.k);
@@ -718,10 +718,11 @@ function openPickPhase(){
   S.pool.forEach((cardIdx,k)=>{
     const d=document.createElement('div');
     d.className='slot';d.dataset.k=k;d.dataset.idx=cardIdx;
-    d.innerHTML='<div class="slotInner"><div class="sface sback"><img src="'+BACK_IMG+'" alt="牌背"></div>'
-      +'<div class="sface sfront"><img src="'+CARDS[cardIdx].img+'" alt="'+CARDS[cardIdx].nm+'">'
+    d.innerHTML='<div class="slotInner"><div class="sface sback"><img src="'+BACK_IMG+'" alt="牌背" draggable="false"></div>'
+      +'<div class="sface sfront"><img src="'+CARDS[cardIdx].img+'" alt="'+CARDS[cardIdx].nm+'" draggable="false">'
       +'<div class="sname"><span class="num">'+CARDS[cardIdx].num+'</span><span class="nm">'+CARDS[cardIdx].nm+'</span></div></div></div>';
     d.addEventListener('click',()=>{
+      if(document.getElementById('pickScroller')._dragMoved)return;
       if(d.classList.contains('taken')||d.classList.contains('locked'))return;
       if(S.picked.length>=3)return;
       d.classList.add('taken');
@@ -747,7 +748,7 @@ function renderPick(){
     const idx=S.picked[k];
     if(idx!==undefined){
       d.classList.add('filled');
-      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</span>'
+      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span>'
         +'<img src="'+CARDS[idx].img+'" alt="'+CARDS[idx].nm+'">'
         +'<span class="undo" title="撤销">×</span>';
       d.querySelector('.undo').addEventListener('click',e=>{
@@ -757,7 +758,7 @@ function renderPick(){
       });
     }else{
       d.classList.remove('filled');
-      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
+      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
     }
   }
   document.getElementById('pickProg').textContent='已 选 '+S.picked.length+' / 3';
@@ -769,6 +770,35 @@ function renderPick(){
   const cf=document.getElementById('confirmRow');
   cf.style.display=(S.picked.length===3)?'block':'none';
 }
+/* 鼠标滚轮横滑 + 按住拖拽浏览牌列 */
+(function(){
+  const sc=document.getElementById('pickScroller');
+  let down=false,startX=0,startScroll=0,moved=0;
+  sc.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+      e.preventDefault();
+      sc.scrollLeft+=e.deltaY;
+    }
+  },{passive:false});
+  sc.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return; // 触屏用原生滚动
+    e.preventDefault();
+    down=true;moved=0;startX=e.clientX;startScroll=sc.scrollLeft;
+    sc.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!down)return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>4)moved=Math.abs(dx);
+    sc.scrollLeft=startScroll-dx;
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!down)return;
+    down=false;sc.classList.remove('dragging');
+    if(moved>4){sc._dragMoved=true;setTimeout(()=>sc._dragMoved=false,120)}
+  });
+})();
+
 document.getElementById('confirmBtn').addEventListener('click',()=>{
   if(S.picked.length!==3)return;
   const cf=document.getElementById('confirmRow');
