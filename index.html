@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%274%27 fill=%27%230b0806%27/%3E%3Cpath d=%27M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z%27 fill=%27%23ecd39a%27/%3E%3C/svg%3E">
 <title>ARCANA · 命运之馆 — 二十一张牌的入口</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%274%27 fill=%27%230b0806%27/%3E%3Cpath d=%27M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z%27 fill=%27%23ecd39a%27/%3E%3C/svg%3E">
 <style>
 :root{
   --gold:#c9a86a; --gold-b:#ecd39a; --gold-d:#8a7040;
-  --cream:#f3e9d2; --ink:#e6ddc9; --night:#0b0806; --night2:#12100a;
+  --cream:#f3e9d2; --ink:#e6ddc9; --night:#0b0806; --night2:#21180f;
   --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 
-/* ---------- 星空背景 ---------- */
 #sky{position:fixed;inset:0;z-index:0;background:
   radial-gradient(1200px 800px at 50% 120%, #1a130a 0%, transparent 60%),
   radial-gradient(900px 600px at 80% -10%, #171208 0%, transparent 55%),
@@ -25,11 +24,9 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 @keyframes floatUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes breath{0%{opacity:.25}50%{opacity:.9}100%{opacity:.25}}
 
-/* ---------- 幕管理 ---------- */
 .act{position:fixed;inset:0;z-index:2;display:none;overflow-y:auto}
 .act.show{display:block}
 
-/* ---------- 返回按钮 ---------- */
 #backBtn{position:fixed;top:22px;left:22px;z-index:40;display:none;align-items:center;gap:8px;background:rgba(11,8,6,.65);border:1px solid rgba(201,168,106,.55);color:var(--gold-b);font-family:var(--serif);font-size:13px;letter-spacing:.25em;padding:9px 18px 9px 14px;cursor:pointer;border-radius:2px;transition:all .35s;backdrop-filter:blur(4px)}
 #backBtn:hover{background:rgba(201,168,106,.15);box-shadow:0 0 18px rgba(201,168,106,.3)}
 #backBtn svg{width:14px;height:14px}
@@ -39,7 +36,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #musicBtn:hover{background:rgba(201,168,106,.15);box-shadow:0 0 18px rgba(201,168,106,.3)}
 #musicBtn.off{opacity:.5;border-color:rgba(201,168,106,.3)}
 
-/* ---------- 第一幕：序幕（沿用现版） ---------- */
+/* ---------- 第一幕 · 序幕（沿用） ---------- */
 #act1 .inner{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #act1 h1{font-size:clamp(34px,6vw,58px);letter-spacing:.35em;color:var(--gold-b);font-weight:400;text-indent:.35em;opacity:0;animation:floatUp 1.8s .6s ease both;text-shadow:0 0 30px rgba(201,168,106,.35)}
 #act1 .sub{margin-top:18px;font-size:clamp(14px,2vw,19px);letter-spacing:.5em;text-indent:.5em;color:#a68d55;opacity:0;animation:floatUp 1.8s 1.1s ease both}
@@ -48,7 +45,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #enter{margin-top:44px;background:none;border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:15px;letter-spacing:.4em;text-indent:.4em;padding:13px 42px;cursor:pointer;border-radius:2px;opacity:0;animation:floatUp 1.6s 2s ease both;transition:all .4s}
 #enter:hover{background:rgba(201,168,106,.12);box-shadow:0 0 24px rgba(201,168,106,.25);letter-spacing:.5em}
 
-/* ---------- 第二幕：写下问题 ---------- */
+/* ---------- 第二幕 · 提问 ---------- */
 #act2 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12vh 6vw 10vh;text-align:center}
 #act2 h2{font-size:clamp(22px,3.4vw,32px);letter-spacing:.4em;text-indent:.4em;color:var(--gold-b);font-weight:400;opacity:0;animation:floatUp 1.4s .2s ease both}
 #act2 .qtip{margin-top:16px;font-size:14px;color:#8a7040;letter-spacing:.2em;opacity:0;animation:floatUp 1.4s .5s ease both}
@@ -61,55 +58,85 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 .gbtn{background:none;border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:14px;letter-spacing:.3em;text-indent:.3em;padding:12px 30px;cursor:pointer;border-radius:2px;transition:all .35s}
 .gbtn:hover{background:rgba(201,168,106,.12);box-shadow:0 0 22px rgba(201,168,106,.25)}
 .gbtn.primary{border-color:rgba(201,168,106,.9);background:rgba(201,168,106,.1)}
+.gbtn:disabled{opacity:.4;cursor:default}
 #act2 .links{margin-top:40px;display:flex;gap:26px;font-size:13px;letter-spacing:.25em;color:#8a7040;opacity:0;animation:floatUp 1.4s 1.4s ease both}
 #act2 .links span{cursor:pointer;transition:color .3s;border-bottom:1px solid rgba(201,168,106,.25);padding-bottom:3px}
 #act2 .links span:hover{color:var(--gold-b)}
 #qnote{margin-top:26px;font-size:11px;color:#5f5136;letter-spacing:.12em;line-height:1.9;opacity:0;animation:floatUp 1.4s 1.7s ease both}
 
-/* ---------- 第三幕：抽牌仪式 ---------- */
-#act3 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10vh 5vw 8vh;text-align:center}
+/* ---------- 第三幕 · 仪式 ---------- */
+#act3 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9vh 4vw 7vh;text-align:center}
 #act3 .phaseTip{font-size:clamp(15px,2.2vw,19px);letter-spacing:.3em;color:var(--gold-b);min-height:30px;margin-bottom:8px;opacity:0;animation:floatUp 1.2s ease both}
-#act3 .phaseSub{font-size:12px;color:#8a7040;letter-spacing:.2em;min-height:20px;margin-bottom:26px;opacity:0;animation:floatUp 1.2s .3s ease both}
-#pressZone{position:relative;width:min(230px,52vw);aspect-ratio:2/3.35;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
-#pressZone img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(201,168,106,.6);display:block;transition:box-shadow .3s,filter .3s}
-#pressZone.pressing img{box-shadow:0 0 42px rgba(201,168,106,.55);filter:brightness(1.18)}
+#act3 .phaseSub{font-size:12px;color:#8a7040;letter-spacing:.2em;min-height:20px;margin-bottom:22px;opacity:0;animation:floatUp 1.2s .3s ease both}
+#pressZone{position:relative;width:min(210px,50vw);aspect-ratio:2/3.35;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .8s ease,filter .8s ease}
+#pressZone img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(201,168,106,.6);display:block;transition:box-shadow .3s,filter .3s,transform .8s ease}
+#pressZone.p1{transform:translateY(-8px)}
+#pressZone.p1 img{box-shadow:0 0 24px rgba(201,168,106,.35)}
+#pressZone.p2 img{box-shadow:0 0 38px rgba(201,168,106,.5);filter:brightness(1.12)}
+#pressZone.p3 img{box-shadow:0 0 52px rgba(236,211,154,.75);filter:brightness(1.28)}
 #ringSvg{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none;transform:rotate(-90deg)}
 #ringBg{fill:none;stroke:rgba(201,168,106,.18);stroke-width:3}
-#ringFg{fill:none;stroke:var(--gold-b);stroke-width:3;stroke-linecap:round;stroke-dasharray:534;stroke-dashoffset:534}
+#ringFg{fill:none;stroke:var(--gold-b);stroke-width:3;stroke-linecap:round}
+.pt{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold-b);pointer-events:none;z-index:3;animation:ptFly 1.1s cubic-bezier(.4,0,.7,1) forwards}
+@keyframes ptFly{from{opacity:.9;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+#haloRing{position:absolute;left:50%;top:50%;width:120%;height:120%;margin:-60% 0 0 -60%;border:2px solid rgba(236,211,154,.8);border-radius:12px;pointer-events:none;opacity:0;z-index:4}
+#haloRing.go{animation:haloOut .8s ease-out forwards}
+@keyframes haloOut{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+#noAccessBtn{margin-top:26px;background:none;border:none;color:#8a7040;font-family:var(--serif);font-size:12px;letter-spacing:.2em;cursor:pointer;border-bottom:1px solid rgba(201,168,106,.3);padding-bottom:3px;transition:color .3s}
+#noAccessBtn:hover{color:var(--gold-b)}
+
 #shuffleArea{position:relative;width:min(320px,80vw);height:150px;display:none}
 .shCard{position:absolute;left:50%;top:50%;width:96px;height:150px;margin:-75px 0 0 -48px;border-radius:8px;overflow:hidden;border:1px solid rgba(201,168,106,.6);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .shCard img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes shuffleL{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-58px) rotate(-7deg)}50%{transform:translateX(58px) rotate(7deg)}75%{transform:translateX(-30px) rotate(-4deg)}100%{transform:translateX(0) rotate(0)}}
 @keyframes shuffleR{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(58px) rotate(7deg)}50%{transform:translateX(-58px) rotate(-7deg)}75%{transform:translateX(30px) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}
-#pickRow{display:none;flex-wrap:wrap;gap:clamp(10px,1.6vw,18px);justify-content:center;max-width:900px}
-.slot{width:min(96px,17vw);aspect-ratio:2/3.35;position:relative;perspective:900px;cursor:pointer}
-.slot.locked{cursor:default;opacity:.38;filter:grayscale(.5)}
-.slotInner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+
+/* ---------- 21 选 3 ---------- */
+#chosenRow{display:flex;gap:18px;justify-content:center;margin-bottom:22px;min-height:120px}
+.chSlot{width:112px;aspect-ratio:2/3.35;border:1px dashed rgba(201,168,106,.45);border-radius:9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:all .35s}
+.chSlot.filled{border-style:solid;border-color:rgba(201,168,106,.75);background:rgba(20,15,8,.6);cursor:pointer}
+.chSlot.filled:hover{border-color:var(--gold-b);box-shadow:0 0 16px rgba(201,168,106,.3)}
+.chSlot img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;border-radius:5px}
+.chSlot .slotLbl{font-size:11px;color:#8a7040;letter-spacing:.2em;text-align:center;line-height:1.6}
+.chSlot .slotPos{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--gold-b);letter-spacing:.3em;text-indent:.3em;background:var(--night);padding:2px 14px;border:1px solid rgba(201,168,106,.5);border-radius:10px;white-space:nowrap}
+.chSlot .undo{position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;background:#3a2c14;border:1px solid var(--gold);color:var(--gold-b);font-size:12px;line-height:20px;text-align:center;cursor:pointer;font-family:var(--serif)}
+#pickProg{font-size:13px;color:var(--gold);letter-spacing:.3em;margin-bottom:16px}
+#pickScroller{width:100%;max-width:1180px;overflow-x:auto;overflow-y:hidden;padding:14px 8px 18px;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+#pickScroller.dragging{cursor:grabbing}
+#pickScroller::-webkit-scrollbar{display:none}
+#pickHint{font-size:11px;color:#6e5c39;letter-spacing:.25em;margin-bottom:8px}
+#pickRow{display:flex;gap:9px;width:max-content;margin:0 auto}
+.slot{width:58px;aspect-ratio:2/3.35;position:relative;perspective:700px;cursor:pointer;flex:none}
+.slotInner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
 .slot.open .slotInner{transform:rotateY(180deg)}
-.sface{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.sface img{width:100%;height:100%;object-fit:cover;display:block}
-.sback{border:1px solid rgba(201,168,106,.55)}
+.sface{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.sface img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-drag:none}
+.sback{border:1px solid rgba(201,168,106,.55);transition:all .25s}
+.slot:not(.locked):not(.taken):hover .sback{border-color:var(--gold-b);box-shadow:0 0 14px rgba(201,168,106,.4);transform:translateY(-4px)}
+.slot.taken{opacity:.28;filter:grayscale(.7);cursor:default}
 .sfront{transform:rotateY(180deg);border:1px solid rgba(201,168,106,.75);background:var(--cream)}
-.slot.open .sfront{box-shadow:0 0 24px rgba(201,168,106,.5)}
-.sname{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(11,8,6,.9) 45%);padding:14px 3px 5px;text-align:center}
-.sname .num{display:block;font-size:10px;color:var(--gold-b);letter-spacing:.15em}
-.sname .nm{font-size:12px;color:var(--ink);letter-spacing:.08em}
-#resultRow{display:none;flex-direction:column;gap:22px;align-items:center;max-width:900px}
-.resCard{display:flex;gap:18px;align-items:center;background:rgba(20,15,8,.6);border:1px solid rgba(201,168,106,.4);border-radius:12px;padding:16px 20px;max-width:640px;width:100%;text-align:left;opacity:0;animation:floatUp .8s ease both}
-.resCard img{width:72px;aspect-ratio:2/3.35;object-fit:cover;border-radius:6px;border:1px solid rgba(201,168,106,.6);flex:none}
+#confirmRow{margin-top:24px;display:none}
+#confirmBtn{background:none;border:1px solid rgba(236,211,154,.9);color:var(--gold-b);font-family:var(--serif);font-size:15px;letter-spacing:.35em;text-indent:.35em;padding:13px 40px;cursor:pointer;border-radius:2px;transition:all .35s;animation:breath 2.2s ease-in-out infinite}
+#confirmBtn:hover{background:rgba(201,168,106,.14);box-shadow:0 0 26px rgba(201,168,106,.3)}
+
+/* ---------- 结果视图 ---------- */
+#resultRow{display:none;flex-direction:column;gap:20px;align-items:center;max-width:760px;width:100%}
+.resPos{font-size:11px;color:var(--gold-b);letter-spacing:.25em;margin-bottom:4px}
+.resCard{display:flex;gap:18px;align-items:center;background:rgba(20,15,8,.6);border:1px solid rgba(201,168,106,.4);border-radius:12px;padding:16px 20px;width:100%;text-align:left;opacity:0;animation:floatUp .8s ease both}
+.resCard img{width:72px;aspect-ratio:2/3.35;object-fit:cover;border-radius:6px;border:1px solid rgba(201,168,106,.6);flex:none;cursor:pointer}
 .resInfo{flex:1;min-width:0}
 .resInfo .num{font-size:11px;color:var(--gold-b);letter-spacing:.2em}
 .resInfo .nm{font-size:19px;color:var(--ink);letter-spacing:.15em;margin-top:3px}
+.resInfo .kw{font-size:11px;color:#a68d55;letter-spacing:.1em;margin-top:5px}
 .resInfo .st{font-size:11px;color:#8a7040;letter-spacing:.12em;margin-top:6px}
 .resBtns{display:flex;flex-direction:column;gap:8px;flex:none}
 .sbtn{background:none;border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:12px;letter-spacing:.2em;padding:8px 16px;cursor:pointer;border-radius:2px;transition:all .3s;white-space:nowrap}
 .sbtn:hover{background:rgba(201,168,106,.12)}
 .sbtn.ghost{border-color:rgba(201,168,106,.3);color:#a68d55}
-.sbtn:disabled{opacity:.45;cursor:default}
 #qecho{margin-top:6px;font-size:13px;color:#a68d55;letter-spacing:.08em;max-width:560px;line-height:1.9;font-style:italic}
-#act3 .afterRow{margin-top:30px;display:none;gap:16px;flex-wrap:wrap;justify-content:center}
+#act3 .afterRow{margin-top:26px;display:none;gap:16px;flex-wrap:wrap;justify-content:center}
 
-/* ---------- 第四幕：牌墙 ---------- */
+/* ---------- 第四幕 · 牌墙 ---------- */
 #act4 .head{position:sticky;top:0;z-index:5;padding:26px 0 14px;text-align:center;background:linear-gradient(var(--night) 55%,transparent);pointer-events:none}
 #act4 .head h2{font-size:clamp(20px,3vw,30px);letter-spacing:.4em;text-indent:.4em;color:var(--gold-b);font-weight:400;text-shadow:0 0 24px rgba(201,168,106,.3)}
 #act4 .head p{margin-top:8px;font-size:12px;letter-spacing:.35em;color:#8a7040}
@@ -133,14 +160,194 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 .wbadge{position:absolute;top:8px;right:8px;font-size:10px;letter-spacing:.12em;border-radius:3px;padding:3px 7px;border:1px solid}
 .wbadge.done{color:#0b0806;background:var(--gold-b);border-color:var(--gold-b)}
 .wbadge.open{color:var(--gold-b);background:rgba(11,8,6,.72);border-color:rgba(201,168,106,.45)}
-#act4 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
 #wallEmpty{display:none;text-align:center;padding:60px 0 80px;font-size:14px;color:#8a7040;letter-spacing:.25em}
+#act4 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
 
-/* ---------- 全屏故事层（页内打开，不再跳转） ---------- */
+
+/* ================= 视觉母题：古金印章 · 精致书签 · 艺术铭牌 ================= */
+/* 印章式主按钮：内嵌细线 + 顶部菱形章点 */
+.gbtn{position:relative;border-radius:0;background:linear-gradient(160deg,rgba(33,24,15,.92),rgba(11,8,6,.88))}
+.gbtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(201,168,106,.32);pointer-events:none;border-radius:1px}
+.gbtn::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--gold);background:var(--night);padding:0 6px;line-height:1}
+.gbtn.primary::before{border-color:rgba(236,211,154,.5)}
+#confirmBtn{position:relative;border-radius:0;background:linear-gradient(160deg,rgba(33,24,15,.92),rgba(11,8,6,.88))}
+#confirmBtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(236,211,154,.45);pointer-events:none}
+#confirmBtn::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--gold-b);background:var(--night);padding:0 6px;line-height:1}
+/* 书签式按钮：底部 V 形缺角（档案馆工具/收藏动作） */
+.wtool{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),50% 100%,0 calc(100% - 9px));padding-bottom:14px;border-radius:0;background:linear-gradient(180deg,rgba(33,24,15,.92),rgba(11,8,6,.85))}
+.wtool:hover{background:linear-gradient(180deg,rgba(52,38,20,.95),rgba(20,14,6,.9))}
+#epCollectJourney{position:relative;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),50% 100%,0 calc(100% - 8px));padding-bottom:16px;background:linear-gradient(180deg,rgba(33,24,15,.7),rgba(11,8,6,.6))}
+/* 艺术铭牌：面板标题两侧延伸金线 */
+.epPanel{border-radius:0;background:linear-gradient(180deg,rgba(24,18,10,.6),rgba(15,11,6,.5))}
+.epPanel h4{display:flex;align-items:center;gap:12px;border-bottom:none;padding-bottom:0;margin-bottom:16px}
+.epPanel h4::before,.epPanel h4::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,168,106,.55))}
+.epPanel h4::after{background:linear-gradient(90deg,rgba(201,168,106,.55),transparent)}
+/* 提示条铭牌化 */
+#toast{border-radius:0;border-left:3px double var(--gold);border-right:3px double var(--gold);background:linear-gradient(180deg,#1c150c,#120d07)}
+#pickProg{display:inline-block;border-top:1px solid rgba(201,168,106,.4);border-bottom:1px solid rgba(201,168,106,.4);padding:5px 26px}
+/* 信笺式输入框：顶部古金细线 + 纸色微调 */
+#qbox,#epThought{border-radius:0;border-top:2px solid var(--gold-d);background:linear-gradient(180deg,rgba(243,233,210,.05),rgba(243,233,210,.015)) ,rgba(20,15,8,.72)}
+/* CODEX 秘典按钮保持印章一致性 */
+.cbtn{border-radius:0;position:relative}
+.cbtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(236,211,154,.28);pointer-events:none}
+/* 共鸣标签铭牌化 */
+.rtab{border-radius:0;border-top:1px solid rgba(201,168,106,.35);border-bottom:1px solid rgba(201,168,106,.35)}
+.rtab.sel{border-top:1px solid var(--gold-b);border-bottom:1px solid var(--gold-b)}
+
+/* ---------- MY ARCANA 个人空间 ---------- */
+#act6 .wrap{max-width:900px;margin:0 auto;padding:9vh 5vw 10vh}
+#act6 h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:.4em;text-indent:.4em;color:var(--gold-b);font-weight:400;text-align:center}
+#act6 .msub{margin-top:10px;font-size:12px;color:#8a7040;letter-spacing:.35em;text-align:center}
+.maTabs{display:flex;gap:10px;justify-content:center;margin:5vh 0 4vh;flex-wrap:wrap}
+.maList{display:flex;flex-direction:column;gap:16px}
+.maJourney{background:linear-gradient(180deg,rgba(24,18,10,.6),rgba(15,11,6,.5));border:1px solid rgba(201,168,106,.35);border-radius:0;padding:20px 24px;cursor:pointer;transition:border-color .3s}
+.maJourney:hover{border-color:rgba(201,168,106,.7)}
+.maJHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.maJHead .jno{font-size:15px;color:var(--gold-b);letter-spacing:.2em}
+.maJHead .jmeta{font-size:11px;color:#8a7040;letter-spacing:.15em}
+.maJHead .jbadge{font-size:10px;border:1px solid var(--gold-b);color:var(--gold-b);padding:2px 10px;letter-spacing:.15em}
+.maCards{display:flex;gap:12px;margin:16px 0 6px;flex-wrap:wrap}
+.maCards img{width:64px;aspect-ratio:2/3.35;object-fit:cover;border-radius:4px;border:1px solid rgba(201,168,106,.55)}
+.maDetail{display:none;margin-top:14px;border-top:1px solid rgba(201,168,106,.25);padding-top:14px}
+.maJourney.expanded .maDetail{display:block}
+.maDetail p{font-size:13px;line-height:2;color:var(--ink);margin-bottom:10px}
+.maDetail .dt{color:var(--gold-b);letter-spacing:.15em;font-size:12px}
+.maEmpty{text-align:center;color:#8a7040;letter-spacing:.25em;font-size:13px;padding:40px 0}
+.maColGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.maCol{cursor:pointer;transition:transform .3s}
+.maCol:hover{transform:translateY(-5px)}
+.maCol img{width:100%;aspect-ratio:2/3.35;object-fit:cover;border-radius:6px;border:1px solid rgba(201,168,106,.6)}
+.maCol .mcnm{margin-top:8px;font-size:13px;color:var(--ink);letter-spacing:.1em}
+.maCol .mcdate{font-size:10px;color:#8a7040;margin-top:2px}
+.maPref{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+.maPref .prow{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(201,168,106,.2);padding-bottom:14px}
+.maPref .plbl{font-size:14px;letter-spacing:.15em;color:var(--ink)}
+.maPref input[type=range]{width:180px;accent-color:#c9a86a}
+.maPref .pval{font-size:12px;color:#a68d55;width:40px;text-align:right}
+.maPref input[type=checkbox]{width:18px;height:18px;accent-color:#c9a86a;cursor:pointer}
+.maNote{font-size:11px;color:#5f5136;margin-top:20px;text-align:center;letter-spacing:.1em;line-height:1.9}
+
+/* ---------- THE LETTER 艺术来信 ---------- */
+#letterView{position:fixed;inset:0;z-index:78;display:none;background:radial-gradient(ellipse at 50% 40%,#181008 0%,var(--night) 75%);align-items:center;justify-content:center;flex-direction:column;overflow-y:auto}
+#letterView.show{display:flex}
+#envelopeWrap{display:flex;flex-direction:column;align-items:center;gap:30px;cursor:pointer}
+#envelope{position:relative;width:min(420px,86vw);aspect-ratio:1.75;background:linear-gradient(135deg,#21180f,#171009);border:1px solid rgba(201,168,106,.65);border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(201,168,106,.06);transition:transform .5s ease,box-shadow .5s}
+#envelopeWrap:hover #envelope{transform:translateY(-6px);box-shadow:0 26px 70px rgba(0,0,0,.8),0 0 40px rgba(201,168,106,.18)}
+#envelope::before{content:'';position:absolute;inset:0;background:
+  linear-gradient(52deg,transparent 49.6%,rgba(201,168,106,.35) 49.8%,rgba(201,168,106,.35) 50.4%,transparent 50.6%),
+  linear-gradient(-52deg,transparent 49.6%,rgba(201,168,106,.35) 49.8%,rgba(201,168,106,.35) 50.4%,transparent 50.6%)}
+#seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8865a,#6b4f28 70%);border:2px solid rgba(236,211,154,.6);display:flex;align-items:center;justify-content:center;font-size:26px;color:#f3e9d2;box-shadow:0 4px 18px rgba(0,0,0,.5);font-family:var(--serif)}
+#envTip{font-size:13px;color:#a68d55;letter-spacing:.4em;text-indent:.4em;animation:breath 2.4s ease-in-out infinite}
+#letterSkip{position:fixed;top:24px;right:28px;z-index:82;background:none;border:1px solid rgba(201,168,106,.4);color:#a68d55;font-family:var(--serif);font-size:12px;letter-spacing:.25em;padding:8px 18px;cursor:pointer;border-radius:2px}
+#letterSkip:hover{color:var(--gold-b);border-color:var(--gold-b)}
+#letterPaper{display:none;width:min(640px,92vw);margin:6vh auto;background:linear-gradient(160deg,#f3e9d2,#ece0c2);border-radius:4px;padding:52px 54px 44px;color:#3a2c14;box-shadow:0 24px 80px rgba(0,0,0,.75);position:relative;transform:translateY(40px);opacity:0;transition:all 1s ease}
+#letterPaper.show{transform:none;opacity:1}
+#letterPaper::before{content:'';position:absolute;inset:10px;border:1px solid rgba(138,112,64,.4);pointer-events:none}
+#letterPaper .lpHead{text-align:center;font-size:12px;letter-spacing:.45em;color:var(--gold-d);border-bottom:1px solid rgba(138,112,64,.4);padding-bottom:12px;margin-bottom:24px}
+#letterPaper .lpBody p{font-size:15px;line-height:2.15;margin-bottom:16px;letter-spacing:.04em;opacity:0;transform:translateY(8px);transition:all .8s ease}
+#letterPaper.show .lpBody p{opacity:1;transform:none}
+#letterPaper .lpBody p:nth-child(1){transition-delay:.3s}
+#letterPaper .lpBody p:nth-child(2){transition-delay:.9s}
+#letterPaper .lpBody p:nth-child(3){transition-delay:1.5s}
+#letterPaper .lpBody p:nth-child(4){transition-delay:2.1s}
+#letterPaper .lpBody p:nth-child(5){transition-delay:2.7s}
+#letterPaper .lpBody .lpQ{font-style:italic;color:#6b5320;border-left:2px solid var(--gold);padding-left:14px}
+#letterPaper .lpSign{margin-top:26px;text-align:right;font-size:13px;color:var(--gold-d);letter-spacing:.15em}
+#letterPaper .lpMini{display:flex;gap:14px;justify-content:center;margin:6px 0 22px}
+#letterPaper .lpMini img{width:52px;aspect-ratio:2/3.35;object-fit:cover;border-radius:3px;border:1px solid var(--gold-d);opacity:0;transition:opacity .8s 1.2s}
+#letterPaper.show .lpMini img{opacity:1}
+#letterContinue{margin:30px auto 10px;display:block}
+
+/* ---------- EPILOGUE 尾声 ---------- */
+#act5 .wrap{max-width:860px;margin:0 auto;padding:9vh 5vw 10vh;text-align:center}
+#act5 h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:.3em;color:var(--gold-b);font-weight:400}
+#act5 .eEn{margin-top:12px;font-size:13px;letter-spacing:.3em;color:#8a7040}
+#act5 .eSub{margin-top:22px;font-size:14px;color:#a68d55;letter-spacing:.1em;line-height:2}
+#epCards{display:flex;gap:clamp(12px,2.5vw,26px);justify-content:center;margin:6vh 0 4vh;flex-wrap:wrap}
+.epCard{width:min(140px,26vw)}
+.epCard .epImg{width:100%;aspect-ratio:2/3.35;object-fit:cover;border-radius:8px;border:1px solid rgba(201,168,106,.7);box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.epCard .epPos{margin-top:10px;font-size:11px;color:var(--gold-b);letter-spacing:.25em}
+.epCard .epNm{margin-top:4px;font-size:14px;color:var(--ink);letter-spacing:.15em}
+.epCard .epKw{margin-top:3px;font-size:11px;color:#8a7040}
+#epMeta{font-size:12px;color:#8a7040;letter-spacing:.3em;margin-bottom:5vh}
+.epPanel{background:rgba(20,15,8,.55);border:1px solid rgba(201,168,106,.35);border-radius:12px;padding:26px 30px;text-align:left;margin-bottom:22px}
+.epPanel h4{font-size:13px;letter-spacing:.35em;color:var(--gold-b);font-weight:400;border-bottom:1px solid rgba(201,168,106,.3);padding-bottom:10px;margin-bottom:14px}
+.epPanel p,.epPanel textarea{font-size:14px;line-height:2;color:var(--ink)}
+.epPanel textarea{width:100%;background:rgba(11,8,6,.5);border:1px solid rgba(201,168,106,.4);border-radius:6px;padding:14px;font-family:var(--serif);resize:vertical;min-height:80px;outline:none}
+.epPanel textarea:focus{border-color:var(--gold-b)}
+.epPanel .hint{font-size:12px;color:#8a7040;letter-spacing:.1em;margin-bottom:12px}
+.epRow{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+#act5 .finalRow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+
+/* ---------- JOURNEY POSTCARD 纪念卡 ---------- */
+#postcardView{position:fixed;inset:0;z-index:79;display:none;background:rgba(5,3,1,.94);overflow-y:auto}
+#postcardView.show{display:flex;flex-direction:column;align-items:center;padding:5vh 4vw;gap:22px}
+#pcCanvas{width:min(560px,92vw);height:auto;border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.8);border:1px solid rgba(201,168,106,.4)}
+.pcRow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- THE CODEX 古典秘典 ---------- */
+#codexView{position:fixed;inset:0;z-index:76;display:none;background:rgba(5,3,1,.92);backdrop-filter:blur(3px);overflow-y:auto}
+#codexView.show{display:flex;align-items:center;justify-content:center;padding:6vh 4vw}
+.codexBook{display:flex;width:min(880px,94vw);background:linear-gradient(105deg,#f3e9d2 0%,#efe2c4 48%,#e8d8b8 52%,#f3e9d2 100%);border-radius:6px 14px 14px 6px;box-shadow:0 20px 70px rgba(0,0,0,.75),inset 0 0 60px rgba(138,112,64,.18);position:relative;transform:scaleX(.15);opacity:0;transition:transform .65s cubic-bezier(.3,.7,.3,1),opacity .5s}
+#codexView.show .codexBook{transform:scaleX(1);opacity:1}
+.codexBook::before{content:'';position:absolute;left:42%;top:14px;bottom:14px;width:2px;background:linear-gradient(rgba(138,112,64,.08),rgba(138,112,64,.45),rgba(138,112,64,.08));z-index:2}
+.codexLeft{flex:0 0 42%;padding:34px 26px;text-align:center;border-right:1px solid rgba(138,112,64,.25)}
+.codexLeft img{width:min(200px,60%);aspect-ratio:2/3.35;object-fit:cover;border-radius:6px;border:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);transition:all .7s .25s ease}
+#codexView.show .codexLeft img{opacity:1;transform:none}
+.codexLeft .cnum{margin-top:16px;font-size:13px;color:var(--gold-d);letter-spacing:.3em;opacity:0;transition:opacity .6s .4s}
+.codexLeft .cen{font-size:12px;color:#a08a5a;letter-spacing:.2em;margin-top:4px;opacity:0;transition:opacity .6s .5s}
+.codexLeft .cnm{font-family:var(--serif);font-size:26px;color:#3a2c14;letter-spacing:.25em;margin-top:6px;opacity:0;transition:opacity .6s .55s}
+#codexView.show .codexLeft .cnum,#codexView.show .codexLeft .cen,#codexView.show .codexLeft .cnm{opacity:1}
+.codexRight{flex:1;padding:34px 30px 30px;color:#3a2c14;opacity:0;transform:translateX(14px);transition:all .7s .3s ease}
+#codexView.show .codexRight{opacity:1;transform:none}
+.codexRight .ctitle{font-size:12px;letter-spacing:.4em;color:var(--gold-d);border-bottom:1px solid rgba(138,112,64,.4);padding-bottom:8px}
+.codexRight .ckw{margin:16px 0 4px;display:flex;gap:10px;flex-wrap:wrap}
+.codexRight .ckw span{border:1px solid var(--gold);color:#6b5320;font-size:12px;letter-spacing:.2em;padding:4px 14px;border-radius:2px;opacity:0;transition:opacity .5s .5s}
+#codexView.show .ckw span{opacity:1}
+.codexRight .csym{font-size:15px;line-height:2;margin-top:14px;opacity:0;transition:opacity .6s .7s}
+.codexRight .cref{font-size:13px;line-height:1.9;color:#6b5320;margin-top:14px;padding:12px 16px;background:rgba(138,112,64,.1);border-left:2px solid var(--gold);font-style:italic;opacity:0;transition:opacity .6s .85s}
+.codexRight .cmiss{font-size:11px;color:#a08a5a;margin-top:10px;opacity:0;transition:opacity .6s .95s}
+#codexView.show .csym,#codexView.show .cref,#codexView.show .cmiss{opacity:1}
+.codexBtns{position:sticky;bottom:0;display:flex;gap:14px;justify-content:center;padding:18px 0 4px}
+.cbtn{background:#21180f;border:1px solid var(--gold);color:var(--gold-b);font-family:var(--serif);font-size:13px;letter-spacing:.25em;padding:10px 24px;cursor:pointer;border-radius:2px;transition:all .3s}
+.cbtn:hover{box-shadow:0 0 18px rgba(201,168,106,.4)}
+.cbtn.collected{border-color:#e8d8b8;color:#e8d8b8;cursor:default}
+#cCodexClose{position:fixed;top:20px;right:24px;z-index:77;background:none;border:1px solid rgba(236,211,154,.5);color:var(--gold-b);width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer;font-family:var(--serif)}
+#cCodexClose:hover{background:rgba(201,168,106,.15)}
+@media (max-width:760px){.codexBook{flex-direction:column}.codexLeft{border-right:none;border-bottom:1px solid rgba(138,112,64,.25)}.codexLeft img{width:min(150px,50%)}}
+
+/* ---------- THE RESONANCE 三牌共鸣 ---------- */
+#resonanceView{position:fixed;inset:0;z-index:76;display:none;background:radial-gradient(ellipse at 50% 30%,#1a130a 0%,var(--night) 70%);overflow-y:auto}
+#resonanceView.show{display:block}
+.resWrap{max-width:900px;margin:0 auto;padding:7vh 5vw 8vh;text-align:center}
+.resWrap h3{font-size:clamp(20px,3vw,28px);letter-spacing:.5em;text-indent:.5em;color:var(--gold-b);font-weight:400}
+.resWrap .rsub{margin-top:10px;font-size:12px;color:#8a7040;letter-spacing:.35em}
+#resStage{position:relative;margin:6vh auto 0;max-width:760px;height:220px}
+#resLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#resLines line{stroke:var(--gold);stroke-width:1;opacity:.65;stroke-dasharray:600;stroke-dashoffset:600;animation:lineGrow 1.6s .8s ease forwards}
+@keyframes lineGrow{to{stroke-dashoffset:0}}
+#resCards{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4%}
+.resCardMini{width:min(128px,26vw);aspect-ratio:2/3.35;border-radius:8px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 10px 34px rgba(0,0,0,.6);cursor:pointer;transition:transform .5s cubic-bezier(.3,.7,.3,1),box-shadow .3s;transform:translateY(40px) scale(.8);opacity:0;animation:resCardIn 1s cubic-bezier(.2,.8,.2,1) forwards}
+.resCardMini:nth-child(2){animation-delay:.15s}.resCardMini:nth-child(3){animation-delay:.3s}
+@keyframes resCardIn{to{opacity:1;transform:none}}
+.resCardMini:hover{transform:translateY(-8px) scale(1.05)}
+.resCardMini.sel{transform:translateY(-12px) scale(1.08);box-shadow:0 0 30px rgba(236,211,154,.55)}
+.resCardMini img{width:100%;height:100%;object-fit:cover;display:block}
+.resPosLbl{position:absolute;bottom:-30px;left:0;right:0;text-align:center;font-size:11px;color:var(--gold-b);letter-spacing:.2em}
+.resTabs{margin:9vh auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rtab{background:none;border:1px solid rgba(201,168,106,.5);color:#a68d55;font-family:var(--serif);font-size:12px;letter-spacing:.2em;padding:8px 20px;cursor:pointer;border-radius:2px;transition:all .3s}
+.rtab.sel{border-color:var(--gold-b);color:var(--gold-b);background:rgba(201,168,106,.1)}
+#resText{max-width:640px;margin:26px auto 0;background:rgba(20,15,8,.6);border:1px solid rgba(201,168,106,.35);border-radius:10px;padding:26px 30px;color:var(--ink);font-size:14px;line-height:2.1;letter-spacing:.05em;text-align:left;opacity:0;transition:opacity .8s}
+#resText.show{opacity:1}
+#resText .rt{color:var(--gold-b);letter-spacing:.15em;margin-bottom:10px;font-size:13px}
+.resDone{margin-top:5vh}
+@media (max-width:760px){#resStage{height:170px}.resCardMini{width:24vw}}
+
+/* ---------- 全屏故事层 ---------- */
 #storyView{position:fixed;inset:0;z-index:70;display:none;background:var(--night)}
 #storyView.show{display:block}
 #storyFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--night)}
-#storyBar{position:fixed;top:0;left:0;right:0;z-index:72;height:54px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(rgba(11,8,6,.96) 30%,rgba(11,8,6,.72) 70%,transparent);pointer-events:none}
+#storyBar{position:fixed;top:0;left:0;right:0;z-index:85;height:54px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(rgba(11,8,6,.96) 30%,rgba(11,8,6,.72) 70%,transparent);pointer-events:none}
 #storyBar>*{pointer-events:auto}
 #storyBack{background:rgba(11,8,6,.78);border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:13px;letter-spacing:.2em;padding:8px 16px 8px 12px;cursor:pointer;border-radius:2px;display:inline-flex;align-items:center;gap:6px;transition:all .3s}
 #storyBack:hover{background:rgba(201,168,106,.16);box-shadow:0 0 16px rgba(201,168,106,.3)}
@@ -148,17 +355,20 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #storyLoad{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:var(--night);z-index:71;color:var(--gold-b);font-size:14px;letter-spacing:.3em}
 #storyLoad .ring{width:34px;height:34px;border:2px solid rgba(201,168,106,.25);border-top-color:var(--gold-b);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+#storyErr{display:none;flex-direction:column;gap:16px;align-items:center;justify-content:center;position:absolute;inset:0;background:var(--night);z-index:72;color:#c98a6a;font-size:14px;letter-spacing:.2em;text-align:center;line-height:2}
+#storyFlash{position:fixed;z-index:80;border-radius:8px;overflow:hidden;pointer-events:none;box-shadow:0 0 60px rgba(201,168,106,.35)}
+#storyFlash img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* ---------- 转场与提示 ---------- */
 #veil{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(20,14,6,.9),rgba(5,3,1,.98));transition:opacity .5s}
 #veil.on{opacity:1}
 #veil .vmsg{position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--gold-b);font-size:18px;letter-spacing:.5em;text-indent:.5em;animation:breath 1.8s ease-in-out infinite}
-#toast{position:fixed;left:50%;bottom:8vh;transform:translateX(-50%) translateY(20px);z-index:60;background:rgba(20,15,8,.92);border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:14px;letter-spacing:.2em;padding:13px 30px;border-radius:4px;opacity:0;pointer-events:none;transition:all .5s;max-width:86vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:8vh;transform:translateX(-50%) translateY(20px);z-index:90;background:rgba(20,15,8,.92);border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:14px;letter-spacing:.2em;padding:13px 30px;border-radius:4px;opacity:0;pointer-events:none;transition:all .5s;max-width:86vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-width:900px){
   #wall{grid-template-columns:repeat(3,1fr)}
-  .resCard{flex-direction:row}
+  .slot{width:52px}
+  #chosenRow{gap:12px}
 }
 </style>
 </head>
@@ -172,7 +382,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 </button>
 <button id="musicBtn" aria-label="背景音乐开关" title="背景音乐">♫</button>
 
-<!-- 第一幕 · 序幕（沿用现版） -->
+<!-- 第一幕 · 序幕（核心构图沿用） -->
 <section id="act1" class="act show">
   <div class="inner">
     <h1>ARCANA · 命运之馆</h1>
@@ -180,6 +390,38 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
     <div class="divider"></div>
     <p class="quote">每一张牌，都是一个正在发生的故事。<br>翻开它，走进去。</p>
     <button id="enter">启 程</button>
+    <div class="links" style="margin-top:36px;display:flex;gap:26px;font-size:13px;letter-spacing:.25em;color:#8a7040;opacity:0;animation:floatUp 1.6s 2.4s ease both">
+      <span id="lnkArchive1" style="cursor:pointer;border-bottom:1px solid rgba(201,168,106,.25);padding-bottom:3px;transition:color .3s" onmouseover="this.style.color='#ecd39a'" onmouseout="this.style.color=''">古典艺术档案馆</span>
+      <span id="lnkMyArcana" style="cursor:pointer;border-bottom:1px solid rgba(201,168,106,.25);padding-bottom:3px;transition:color .3s" onmouseover="this.style.color='#ecd39a'" onmouseout="this.style.color=''">MY ARCANA · 个人空间</span>
+    </div>
+  </div>
+</section>
+
+<!-- 第六幕 · MY ARCANA 个人空间 -->
+<section id="act6" class="act">
+  <div class="wrap">
+    <h2>MY ARCANA</h2>
+    <p class="msub">私 人 艺 术 收 藏 室 · 个 人 旅 程 档 案 馆</p>
+    <div class="maTabs">
+      <button class="wtool" id="maTabJ">MY JOURNEYS</button>
+      <button class="wtool" id="maTabC">MY COLLECTION</button>
+      <button class="wtool" id="maTabP">MY PREFERENCES</button>
+    </div>
+    <div id="maPaneJ" class="maList"></div>
+    <div id="maPaneC" style="display:none">
+      <div class="maColGrid" id="maColGrid"></div>
+      <p class="maEmpty" id="maColEmpty" style="display:none">还没有收藏的卡牌 —— 在旅途中遇到心动的牌，用书签把它留下。</p>
+    </div>
+    <div id="maPaneP" style="display:none">
+      <div class="maPref">
+        <div class="prow"><span class="plbl">背景音乐</span><input type="checkbox" id="pfBgm"></div>
+        <div class="prow"><span class="plbl">音乐音量</span><span style="display:flex;align-items:center;gap:10px"><input type="range" id="pfBgmVol" min="0" max="100"><span class="pval" id="pfBgmVolV"></span></span></div>
+        <div class="prow"><span class="plbl">音效音量</span><span style="display:flex;align-items:center;gap:10px"><input type="range" id="pfSfxVol" min="0" max="100"><span class="pval" id="pfSfxVolV"></span></span></div>
+        <div class="prow"><span class="plbl">全局静音</span><input type="checkbox" id="pfMute"></div>
+        <div class="prow"><span class="plbl">减少动态效果</span><input type="checkbox" id="pfReduced"></div>
+      </div>
+      <p class="maNote">偏好保存在这台设备的浏览器中 · 减少动态效果会简化转场与粒子，但保留全部核心功能</p>
+    </div>
   </div>
 </section>
 
@@ -202,47 +444,172 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
   </div>
 </section>
 
-<!-- 第三幕 · 抽牌仪式 -->
+<!-- 第三幕 · 仪式 -->
 <section id="act3" class="act">
   <div class="wrap">
     <p class="phaseTip" id="phaseTip"></p>
     <p class="phaseSub" id="phaseSub"></p>
 
-    <div id="pressZone" role="button" tabindex="0" aria-label="按住牌背三秒">
+    <div id="pressZone" role="button" tabindex="0" aria-label="按住牌背三秒，或使用下方的点击开始">
       <svg id="ringSvg" viewBox="0 0 190 322"><circle id="ringBg" cx="95" cy="161" r="85"/><circle id="ringFg" cx="95" cy="161" r="85"/></svg>
+      <div id="haloRing"></div>
       <img src="assets/card-back.jpg" alt="牌背">
     </div>
+    <button id="noAccessBtn" style="display:none">或点击此处，开始三秒仪式</button>
 
     <div id="shuffleArea"></div>
-    <div id="pickRow"></div>
+
+    <div id="chosenRow"></div>
+    <p id="pickProg"></p>
+    <p id="pickHint"></p>
+    <div id="pickScroller"><div id="pickRow"></div></div>
+    <div id="confirmRow"><button id="confirmBtn">翻开三张牌 · 开启旅程</button></div>
+
     <div id="resultRow"></div>
     <p id="qecho"></p>
     <div class="afterRow" id="afterRow">
       <button class="gbtn" id="btnAgain">再问一次</button>
-      <button class="gbtn primary" id="btnBrowse2">浏览全部卡牌</button>
+      <button class="gbtn primary" id="btnBrowse2">古典艺术档案馆</button>
     </div>
   </div>
 </section>
 
-<!-- 第四幕 · 全体牌墙 -->
+<!-- 第四幕 · 古典艺术档案馆 -->
 <section id="act4" class="act">
   <div class="head">
-    <h2>选 择 你 的 命 运</h2>
-    <p>每 张 牌 都 完 整 展 示 · 点 击 进 入 它 的 世 界</p>
+    <h2>古 典 艺 术 档 案 馆</h2>
+    <p>二 十 一 件 藏 品 · 点 击 进 入 它 的 世 界</p>
   </div>
   <div id="wallTools">
     <button id="askAgainBtn" class="wtool">重新问牌</button>
     <button id="filterBtn" class="wtool">只看未体验</button>
+    <button id="maBtn" class="wtool">MY ARCANA</button>
   </div>
   <div id="wall"></div>
   <p id="wallEmpty">还没有已体验的记录 —— 翻开一张牌，开始你的故事。</p>
   <p class="foot">ARCANA · 命运之馆</p>
 </section>
 
-<!-- 全屏故事层：所有故事页在本页内打开 -->
+<!-- 第五幕 · 尾声 -->
+<section id="act5" class="act">
+  <div class="wrap">
+    <h2>故事结束，回响仍在。</h2>
+    <p class="eEn">THE JOURNEY ENDS, BUT ITS ECHOES REMAIN.</p>
+    <p class="eSub">三张牌，三段旅程。<br>意义来自你对故事的观看与理解。</p>
+    <div id="epCards"></div>
+    <p id="epMeta"></p>
+    <div class="epPanel">
+      <h4>THE READING · 综合解读</h4>
+      <p id="epReading"></p>
+    </div>
+    <div class="epPanel">
+      <h4>THE LETTER · 艺术来信</h4>
+      <p id="epLetterPreview" class="hint"></p>
+      <div class="epRow"><button class="sbtn" id="epOpenLetter">重新展开这封信</button></div>
+    </div>
+    <div class="epPanel">
+      <h4>YOUR THOUGHT · 个人感想</h4>
+      <p class="hint">留下一句话，记录此刻的理解。（可选，仅保存在你的本地档案中）</p>
+      <textarea id="epThought" placeholder="留下一句话，记录此刻的理解。"></textarea>
+      <div class="epRow">
+        <button class="sbtn" id="epSaveThought">保存感想</button>
+        <button class="sbtn ghost" id="epDelThought">删除</button>
+      </div>
+    </div>
+    <div class="epPanel">
+      <h4>JOURNEY ARCHIVE · 纪念卡</h4>
+      <p class="hint">将本次旅程制作为一张可收藏的 ARCANA JOURNEY ARCHIVE 档案卡（PNG）。可选择性附上你的感想。</p>
+      <div class="epRow">
+        <button class="sbtn" id="epPostcard">生成纪念卡</button>
+        <label style="font-size:12px;color:#a68d55;letter-spacing:.1em;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="pcWithThought"> 纪念卡中附上我的感想
+        </label>
+      </div>
+    </div>
+    <div class="epRow" style="justify-content:center">
+      <button class="sbtn" id="epCollectJourney">收藏本次旅程</button>
+    </div>
+    <div class="finalRow">
+      <button class="gbtn" id="epBackArchive">返回古典艺术档案馆</button>
+      <button class="gbtn primary" id="epNewJourney">开启新的三牌旅程</button>
+    </div>
+  </div>
+</section>
+
+<!-- THE LETTER 艺术来信 -->
+<div id="letterView">
+  <button id="letterSkip" style="display:none">跳过动画，直接阅读</button>
+  <div id="envelopeWrap">
+    <div id="envelope"><div id="seal">✦</div></div>
+    <p id="envTip">一封来自命运之馆的信 · 点击开启</p>
+  </div>
+  <div id="letterPaper">
+    <p class="lpHead">A LETTER FROM THE HOUSE OF FATE</p>
+    <div class="lpMini" id="lpMini"></div>
+    <div class="lpBody" id="lpBody"></div>
+    <p class="lpSign" id="lpSign"></p>
+    <button class="gbtn primary" id="letterContinue">前 往 旅 程 尾 声</button>
+  </div>
+</div>
+
+<!-- JOURNEY POSTCARD 纪念卡 -->
+<div id="postcardView">
+  <canvas id="pcCanvas" width="1024" height="1536"></canvas>
+  <div class="pcRow">
+    <button class="sbtn" id="pcExport">导出 PNG</button>
+    <button class="sbtn ghost" id="pcClose">关闭预览</button>
+  </div>
+</div>
+
+<!-- THE CODEX 古典秘典 · 单牌解读 -->
+<div id="codexView">
+  <button id="cCodexClose" aria-label="关闭">×</button>
+  <div class="codexBook">
+    <div class="codexLeft">
+      <img id="cxImg" src="" alt="">
+      <p class="cnum" id="cxNum"></p>
+      <p class="cen" id="cxEn"></p>
+      <p class="cnm" id="cxNm"></p>
+    </div>
+    <div class="codexRight">
+      <p class="ctitle">THE CODEX · 古 典 秘 典</p>
+      <div class="ckw" id="cxKw"></div>
+      <p class="csym" id="cxSym"></p>
+      <p class="cref" id="cxRef"></p>
+      <p class="cmiss">※ 象征含义为传统塔罗基础释义；组员创作理念待补充后将在此呈现。</p>
+    </div>
+  </div>
+  <div class="codexBtns">
+    <button class="cbtn" id="cxCollect">收藏这张牌</button>
+    <button class="cbtn" id="cxContinue">继续旅程</button>
+  </div>
+</div>
+
+<!-- THE RESONANCE 三牌共鸣 · 综合解读 -->
+<div id="resonanceView">
+  <div class="resWrap">
+    <h3>THE RESONANCE</h3>
+    <p class="rsub">三 牌 共 鸣 · 综 合 解 读</p>
+    <div id="resStage">
+      <svg id="resLines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="18" y1="50" x2="50" y2="50" vector-effect="non-scaling-stroke"/>
+        <line x1="50" y1="50" x2="82" y2="50" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div id="resCards"></div>
+    </div>
+    <div class="resTabs" id="resTabs"></div>
+    <div id="resText"></div>
+    <div class="resDone">
+      <button class="gbtn primary" id="resFinishBtn">完成旅程 · 回到档案馆</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全屏故事层 -->
 <div id="storyView">
   <iframe id="storyFrame" title="卡牌故事" src="about:blank"></iframe>
-  <div id="storyLoad"><div class="ring"></div><p>命 运 之 页 翻 开 中 …</p></div>
+  <div id="storyLoad"><div class="ring"></div><p>命 运 之 页 翻 开 中 …</p><p style="font-size:11px;color:#6e5c39;letter-spacing:.15em">部分故事页含大量画作，首次打开需要数秒，请稍候</p></div>
+  <div id="storyErr"><p>这一页命运暂时没有翻开。</p><button class="sbtn" id="storyRetry">重 试</button></div>
   <div id="storyBar">
     <button id="storyBack">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ecd39a" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg>
@@ -251,45 +618,87 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
     <span id="storyTitle"></span>
   </div>
 </div>
+<div id="storyFlash"><img alt=""></div>
 
 <div id="veil"><p class="vmsg">命 运 正 在 翻 开</p></div>
 <div id="toast"></div>
 
 <script>
-/* ================= 卡牌数据（唯一来源：牌墙 / 抽牌共用） ================= */
+/* ==================================================================
+   ARCANA 统一卡牌数据源（唯一来源：牌墙 / 抽牌 / 结果共用）
+   keywords 与 symbolism 为传统塔罗基础象征含义；
+   组员创作理念待补充后加入 concept 字段，不在此编造。
+================================================================== */
 const CARDS=[
- {num:"0",   nm:"愚者",    img:"assets/00-愚者.jpg",        link:"cards/00-愚者.html"},
- {num:"I",   nm:"魔术师",  img:"assets/01-魔术师.jpg",      link:"cards/01-魔术师.html"},
- {num:"II",  nm:"女祭司",  img:"assets/02-女祭司.jpg",      link:"cards/02-女祭司.html",tag:"梦境博物馆"},
- {num:"III", nm:"女皇",    img:"assets/03-女皇.jpg",        link:"cards/03-女皇.html"},
- {num:"IV",  nm:"皇帝",    img:"assets/04-皇帝.jpg",        link:"cards/04-皇帝.html"},
- {num:"V",   nm:"教皇",    img:"assets/05-教皇.jpg",        link:"cards/05-教皇.html"},
- {num:"VI",  nm:"恋人",    img:"assets/06-恋人.jpg",        link:"cards/06-恋人.html"},
- {num:"VII", nm:"战车",    img:"assets/07-战车.jpg",        link:"cards/07-战车.html"},
- {num:"IX",  nm:"隐者",    img:"assets/09-隐者.jpg",        link:"cards/09-隐者.html"},
- {num:"X",   nm:"命运之轮",img:"assets/10-命运之轮.jpg",    link:"cards/10-命运之轮.html"},
- {num:"XI",  nm:"正义",    img:"assets/11-正义.jpg",        link:"cards/11-正义.html"},
- {num:"XII", nm:"倒吊人",  img:"assets/12-倒吊人.jpg",      link:"cards/12-倒吊人.html"},
- {num:"XIII",nm:"死神",    img:"assets/13-死神.jpg",        link:"cards/13-死神.html",tag:"梦境博物馆"},
- {num:"XIV", nm:"节制",    img:"assets/14-节制.jpg",        link:"cards/14-节制.html"},
- {num:"XV",  nm:"恶魔",    img:"assets/15-恶魔.jpg",        link:"cards/15-恶魔.html",tag:"梦境博物馆"},
- {num:"XVI", nm:"高塔",    img:"assets/16-高塔.jpg",        link:"cards/16-高塔.html"},
- {num:"XVII",nm:"星星",    img:"assets/17-星星.jpg",        link:"cards/17-星星.html"},
- {num:"XVIII",nm:"月亮",   img:"assets/18-月亮.jpg",        link:"cards/18-月亮.html"},
- {num:"XIX", nm:"太阳",    img:"assets/19-太阳.jpg",        link:"cards/19-太阳.html"},
- {num:"XX",  nm:"审判",    img:"assets/20-审判.jpg",        link:"cards/20-审判.html"},
- {num:"XXI", nm:"世界",    img:"assets/21-世界.jpg",        link:"cards/21-世界.html"},
+ {num:"0",   nm:"愚者",    en:"THE FOOL",         img:"assets/00-愚者.jpg",     link:"cards/00-愚者.html",     kw:["开始","自由","纯真"], sym:"每一段旅程都始于一次不带行李的出发。",ref:"如果此刻出发，你最想放下的是什么？"},
+ {num:"I",   nm:"魔术师",  en:"THE MAGICIAN",     img:"assets/01-魔术师.jpg",   link:"cards/01-魔术师.html",   kw:["创造","行动","意志"], sym:"创造，是把想象转化为行动的过程。",ref:"在刚刚的故事里，哪些瞬间让你感受到创造的可能？"},
+ {num:"II",  nm:"女祭司",  en:"THE HIGH PRIESTESS",img:"assets/02-女祭司.jpg",  link:"cards/02-女祭司.html",   kw:["直觉","神秘","内在"], sym:"最深的答案，往往藏在尚未说出的地方。",ref:"故事中的哪个画面，让你想起自己未曾说出的直觉？"},
+ {num:"III", nm:"女皇",    en:"THE EMPRESS",      img:"assets/03-女皇.jpg",     link:"cards/03-女皇.html",     kw:["丰饶","滋养","感官"], sym:"丰盛不是拥有更多，而是感受更深。",ref:"故事里哪一处细节让你感到被滋养？"},
+ {num:"IV",  nm:"皇帝",    en:"THE EMPEROR",      img:"assets/04-皇帝.jpg",     link:"cards/04-皇帝.html",     kw:["秩序","权威","稳固"], sym:"真正的稳固，来自内心认定的边界。",ref:"故事中的秩序感，让你联想到生活中的什么？"},
+ {num:"V",   nm:"教皇",    en:"THE HIEROPHANT",   img:"assets/05-教皇.jpg",     link:"cards/05-教皇.html",     kw:["传统","启迪","信念"], sym:"被传递的智慧，也是被重新选择的智慧。",ref:"故事里哪一次「受启」让你重新理解了某个信念？"},
+ {num:"VI",  nm:"恋人",    en:"THE LOVERS",       img:"assets/06-恋人.jpg",     link:"cards/06-恋人.html",     kw:["结合","选择","共鸣"], sym:"每一个选择，都是一次成为自己的机会。",ref:"如果你在故事里，你会怎样回应那份凝视？"},
+ {num:"VII", nm:"战车",    en:"THE CHARIOT",      img:"assets/07-战车.jpg",     link:"cards/07-战车.html",     kw:["意志","前行","掌控"], sym:"方向感本身，就是一种力量。",ref:"两股相反的力气之间，你听见了自己的方向吗？"},
+ {num:"IX",  nm:"隐者",    en:"THE HERMIT",       img:"assets/09-隐者.jpg",     link:"cards/09-隐者.html",     kw:["内省","指引","独处"], sym:"向内的灯，照亮的是自己走过的路。",ref:"故事中的独行者的灯，让你想照亮什么？"},
+ {num:"X",   nm:"命运之轮",en:"WHEEL OF FORTUNE", img:"assets/10-命运之轮.jpg", link:"cards/10-命运之轮.html", kw:["循环","转机","流动"], sym:"轮转不息，每一次停顿都是新的起点。",ref:"故事里的转动，让你想到生活中哪一次转机？"},
+ {num:"XI",  nm:"正义",    en:"JUSTICE",          img:"assets/11-正义.jpg",     link:"cards/11-正义.html",     kw:["平衡","因果","清明"], sym:"天秤衡量的一直是看待方式本身。",ref:"故事中的衡量，让你重新看见了什么？"},
+ {num:"XII", nm:"倒吊人",  en:"THE HANGED MAN",   img:"assets/12-倒吊人.jpg",   link:"cards/12-倒吊人.html",   kw:["倒悬","臣服","新视角"], sym:"倒过来看世界，会看见正着看不见的。",ref:"倒悬的那一刻，哪个细节变得不一样了？"},
+ {num:"XIII",nm:"死神",    en:"DEATH",            img:"assets/13-死神.jpg",     link:"cards/13-死神.html",     kw:["终结","转化","重生"], sym:"所有的终结，都是转化的另一个名字。",ref:"故事里的告别，为什么腾出了新的位置？"},
+ {num:"XIV", nm:"节制",    en:"TEMPERANCE",       img:"assets/14-节制.jpg",     link:"cards/14-节制.html",     kw:["调和","耐心","流动"], sym:"两种极端之间，有一条流动的路。",ref:"故事中的倾倒与交融，让你想到哪两种力量？"},
+ {num:"XV",  nm:"恶魔",    en:"THE DEVIL",        img:"assets/15-恶魔.jpg",     link:"cards/15-恶魔.html",     kw:["束缚","欲望","觉察"], sym:"看清锁链的样子，是松开它的开始。",ref:"故事中的沉沦与凝视，让你觉察到了什么？"},
+ {num:"XVI", nm:"高塔",    en:"THE TOWER",        img:"assets/16-高塔.jpg",     link:"cards/16-高塔.html",     kw:["骤变","崩解","觉醒"], sym:"有些崩塌，是为了让光进来。",ref:"塔倒之后显露出的，是你早已知道的事吗？"},
+ {num:"XVII",nm:"星星",    en:"THE STAR",         img:"assets/17-星星.jpg",     link:"cards/17-星星.html",     kw:["希望","疗愈","宁静"], sym:"倒塌之后的星空，比塔更接近永恒。",ref:"星星牌的宁静里，你看见了谁的倒影？"},
+ {num:"XVIII",nm:"月亮",   en:"THE MOON",         img:"assets/18-月亮.jpg",     link:"cards/18-月亮.html",     kw:["梦境","潜意识","迷雾"], sym:"月光下的路，要靠感觉而不是眼睛走。",ref:"故事里的迷雾，是否也照见了你的某段心路？"},
+ {num:"XIX", nm:"太阳",    en:"THE SUN",          img:"assets/19-太阳.jpg",     link:"cards/19-太阳.html",     kw:["喜悦","明晰","生命力"], sym:"荣光不需要理由，它就是它的理由。",ref:"故事中的荣光时刻，让你想庆祝什么？"},
+ {num:"XX",  nm:"审判",    en:"JUDGEMENT",        img:"assets/20-审判.jpg",     link:"cards/20-审判.html",     kw:["唤醒","召唤","重生"], sym:"醒来的时刻，总会如约而至。",ref:"故事中的醒来，唤醒了你心里的哪个声音？"},
+ {num:"XXI", nm:"世界",    en:"THE WORLD",        img:"assets/21-世界.jpg",     link:"cards/21-世界.html",     kw:["完成","整合","圆满"], sym:"走完一圈的人，会带着整个世界回来。",ref:"故事的圆环合上时，你想为自己记下什么？"},
 ];
 const BACK_IMG="assets/card-back.jpg";
-const LS_KEY="arcana_round_v1";
+const POS_NAMES=[["I","THE ORIGIN","起因"],["II","THE CHOICE","选择"],["III","THE ECHO","回响"]];
+const LS_KEY="arcana_round_v2";
+
+/* ================= 偏好系统（MY PREFERENCES） ================= */
+let P={bgmOn:true,bgmVol:90,sfxVol:100,muted:false,reduced:false};
+try{
+  const raw=localStorage.getItem('arcana_prefs_v1');
+  if(raw)P=Object.assign(P,JSON.parse(raw));
+  else if(localStorage.getItem(MUSIC_KEY)==='off')P.bgmOn=false;
+  localStorage.removeItem('arcana_round_v1');localStorage.removeItem('arcana_round_v2'); // 清除旧版持久化进度
+}catch(e){}
+function savePrefs(){try{localStorage.setItem('arcana_prefs_v1',JSON.stringify(P))}catch(e){}}
+function applyPrefs(){
+  // BGM 开关与音量
+  musicOn=P.bgmOn&&!P.muted;
+  const mb=document.getElementById('musicBtn');
+  mb.classList.toggle('off',!musicOn);
+  mb.textContent=musicOn?'♫':'♪';
+  if(musicOn){
+    if(!musicBuilt)buildMusic();
+    if(mMaster&&actx)mMaster.gain.setTargetAtTime(0.9*(P.bgmVol/100),actx.currentTime,0.3);
+  }else if(mMaster&&actx){
+    mMaster.gain.setTargetAtTime(0.0001,actx.currentTime,0.3);
+  }
+  // 音效总线
+  if(actx){
+    if(!sfxGainBus){sfxGainBus=actx.createGain();sfxGainBus.connect(actx.destination)}
+    sfxGainBus.gain.setTargetAtTime(P.muted?0:(P.sfxVol/100),actx.currentTime,0.15);
+  }
+  // 减少动效
+  document.body.classList.toggle('reduced',P.reduced);
+  // 同步音乐按钮
+  mb.classList.toggle('off',!musicOn);
+  mb.textContent=musicOn?'♫':'♪';
+  // 同步偏好面板控件
+  const bind=(id,val)=>{const e=document.getElementById(id);if(e)e.checked=val};
+  bind('pfBgm',P.bgmOn);bind('pfMute',P.muted);bind('pfReduced',P.reduced);
+  const bv=document.getElementById('pfBgmVol');if(bv){bv.value=P.bgmVol;document.getElementById('pfBgmVolV').textContent=P.bgmVol+'%'}
+  const sv=document.getElementById('pfSfxVol');if(sv){sv.value=P.sfxVol;document.getElementById('pfSfxVolV').textContent=P.sfxVol+'%'}
+}
 
 /* ================= 星空 ================= */
 (function(){
-  const sky=document.getElementById('sky');
-  const frag=document.createDocumentFragment();
+  const sky=document.getElementById('sky'),frag=document.createDocumentFragment();
   for(let i=0;i<110;i++){
-    const s=document.createElement('div');
-    s.className='star';
+    const s=document.createElement('div');s.className='star';
     const r=Math.random()*1.6+.4;
     s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${r}px;height:${r}px;animation-delay:${(Math.random()*3).toFixed(1)}s;animation-duration:${(1.6+Math.random()*2.4).toFixed(1)}s`;
     frag.appendChild(s);
@@ -297,36 +706,45 @@ const LS_KEY="arcana_round_v1";
   sky.appendChild(frag);
 })();
 
-/* ================= 轮次状态（仅本地内存 + localStorage，不上传） ================= */
-let S={mode:null,question:"",pool:[],picked:[],opened:{},done:{}};
-function saveS(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
-function loadS(){try{const r=localStorage.getItem(LS_KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
-loadS();
+/* ================= 状态（v2：区分 opened/done/interpreted/collected） ================= */
+let S={mode:null,question:"",pool:[],picked:[],revealed:null,opened:{},done:{},interpreted:{},collected:{}};
+function saveS(){/* 进度仅保留在当前页面内存中：刷新或关闭后即为全新体验 */}
+function loadS(){/* 不从 localStorage 恢复任何浏览/体验记录 */}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ================= 幕切换 ================= */
 let stage="act1";
-const acts={act1:1,act2:2,act3:3,act4:4};
-function show(id){
+function show(id,keepScroll){
   document.querySelectorAll('.act').forEach(a=>a.classList.remove('show'));
   document.getElementById(id).classList.add('show');
-  document.getElementById(id).scrollTop=0;
+  if(!keepScroll)document.getElementById(id).scrollTop=0;
   stage=id;
   const b=document.getElementById('backBtn');
-  if(id==='act1'){b.classList.remove('show')}
+  if(id==='act1'){
+    b.classList.remove('show');
+    if(window._act1Seen){ // 返回序幕：跳过入场动画，立即可操作
+      document.querySelectorAll('#act1 .inner *').forEach(el=>{el.style.animation='none';el.style.opacity=1});
+    }
+    window._act1Seen=true;
+  }
   else{
     b.classList.add('show');
-    document.getElementById('backTxt').textContent=(id==='act4')?'返回选牌':'返 回';
+    document.getElementById('backTxt').textContent=(id==='act4')?'返回选牌':(id==='act6')?'返 回':'返 回';
   }
   document.getElementById('musicBtn').classList.toggle('show',true);
+  // 切幕时统一关闭解牌/来信浮层，防止残层遮挡（storyView 有独立逻辑不在此处理）
+  if(id!=='act5'){
+    ['codexView','resonanceView','letterView'].forEach(v=>document.getElementById(v).classList.remove('show'));
+  }
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
   if(document.getElementById('storyView').classList.contains('show')){closeStory();return}
   if(stage==='act2'){show('act1')}
   else if(stage==='act3'){show('act2')}
   else if(stage==='act4'){
-    if(S.mode&&S.picked&&S.picked.length&&hasUnfinished()){renderResult();show('act3')} else show('act2');
+    if(S.mode&&S.picked&&S.picked.length&&hasUnfinished()){renderResult(true);show('act3',true)} else show('act2');
   }
+  else if(stage==='act6'){show(maReturn&&maReturn!=='act6'?maReturn:'act1')}
 });
 function toast(msg,ms){
   const t=document.getElementById('toast');
@@ -339,35 +757,7 @@ function hasUnfinished(){
   return rel.length>0&&rel.some(i=>!S.done[i]);
 }
 
-/* ================= 第一幕 → 第二幕 ================= */
-document.getElementById('enter').addEventListener('click',()=>{
-  document.getElementById('qbox').value=S.question||"";
-  show('act2');
-});
-document.getElementById('lnkBack1').addEventListener('click',()=>show('act1'));
-document.getElementById('lnkWall').addEventListener('click',()=>{buildWall();show('act4')});
-
-/* ================= 快速抽一张 ================= */
-document.getElementById('btnQuick').addEventListener('click',()=>{
-  S.mode='quick';S.question=document.getElementById('qbox').value.trim();
-  S.pool=shuffle(CARDS.map((_,i)=>i));
-  S.picked=[S.pool.shift()];
-  saveS();startCeremony(false);
-});
-
-/* ================= 静心抽三张 ================= */
-document.getElementById('btnRitual').addEventListener('click',()=>{
-  const v=document.getElementById('qbox').value.trim();
-  if(!v){document.getElementById('qerr').classList.add('show');document.getElementById('qbox').focus();return}
-  document.getElementById('qerr').classList.remove('show');
-  S.mode='ritual';S.question=v;
-  S.pool=shuffle(CARDS.map((_,i)=>i));
-  S.picked=[];
-  saveS();startCeremony(true);
-});
-document.getElementById('qbox').addEventListener('input',()=>{document.getElementById('qerr').classList.remove('show')});
-
-/* ================= 钟声（WebAudio 合成，无外部资源） ================= */
+/* ================= 音效（程序化，统一出口） ================= */
 let actx=null;
 function ensureAudio(){
   try{
@@ -376,23 +766,64 @@ function ensureAudio(){
     return actx;
   }catch(e){return null}
 }
+function getSfxOut(c){
+  if(!sfxGainBus){sfxGainBus=c.createGain();sfxGainBus.connect(c.destination);sfxGainBus.gain.value=P.muted?0:(P.sfxVol/100)}
+  return sfxGainBus;
+}
 function bell(){
   const c=ensureAudio();if(!c)return;
   try{
-    const t=c.currentTime;
+    const t=c.currentTime,out=getSfxOut(c);
     [660,990,1320].forEach((f,i)=>{
       const o=c.createOscillator(),g=c.createGain();
       o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(0.001,t);
       g.gain.exponentialRampToValueAtTime(0.24/(i+1),t+0.02);
       g.gain.exponentialRampToValueAtTime(0.0008,t+2.4);
-      o.connect(g);g.connect(c.destination);
+      o.connect(g);g.connect(out);
       o.start(t);o.stop(t+2.6);
     });
-  }catch(e){/* 静音或失败：按动画结束开放抽牌 */}
+  }catch(e){}
+}
+function sfxPick(){ // 选择卡牌：短促清脆音符
+  const c=ensureAudio();if(!c)return;
+  try{
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.value=1040;
+    g.gain.setValueAtTime(0.001,t);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0005,t+0.5);
+    o.connect(g);g.connect(getSfxOut(c));o.start(t);o.stop(t+0.6);
+  }catch(e){}
+}
+function sfxFlip(){ // 翻牌：纸张翻动
+  const c=ensureAudio();if(!c)return;
+  try{
+    const t=c.currentTime,len=c.sampleRate*0.16,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=c.createBufferSource();src.buffer=buf;
+    const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=0.8;
+    const g=c.createGain();g.gain.value=0.1;
+    src.connect(bp);bp.connect(g);g.connect(getSfxOut(c));src.start(t);
+  }catch(e){}
+}
+let energyOsc=null,energyGain=null,sfxGainBus=null;
+function energyStart(){
+  const c=ensureAudio();if(!c)return;
+  try{
+    energyOsc=c.createOscillator();energyGain=c.createGain();
+    energyOsc.type='sine';energyOsc.frequency.value=180;
+    energyGain.gain.setValueAtTime(0.0001,c.currentTime);
+    energyGain.gain.linearRampToValueAtTime(0.06*(P.muted?0:P.sfxVol/100),c.currentTime+3);
+    energyOsc.frequency.linearRampToValueAtTime(340,c.currentTime+3);
+    energyOsc.connect(energyGain);energyGain.connect(getSfxOut(c));energyOsc.start();
+  }catch(e){}
+}
+function energyStop(){
+  try{if(energyOsc){energyOsc.stop();energyOsc=null}}catch(e){energyOsc=null}
 }
 
-/* ================= 背景音乐（WebAudio 程序化生成 · D小调氛围） ================= */
+/* ================= 背景音乐引擎（WebAudio 程序化 · D小调） ================= */
 const MUSIC_KEY='arcana_music_v1';
 let musicOn=true;
 try{musicOn=localStorage.getItem(MUSIC_KEY)!=='off'}catch(e){}
@@ -414,7 +845,6 @@ function buildMusic(){
   const wet=c.createGain();wet.gain.value=0.55;
   mMaster.connect(conv);conv.connect(wet);wet.connect(c.destination);
   const bus=c.createGain();bus.gain.value=1;bus.connect(mMaster);bus.connect(conv);
-  // 低音持续音 D2+A2，缓慢失谐漂移
   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;lp.connect(bus);
   [[73.42,.05],[110,.032]].forEach(pair=>{
     const f=pair[0],g0=pair[1];
@@ -425,7 +855,6 @@ function buildMusic(){
     lfo.connect(lg);lg.connect(o.frequency);
     o.connect(g);g.connect(lp);o.start();lfo.start();
   });
-  // 和弦垫：Dm → Bb → Gm → A，缓慢交叠
   const chords=[[146.83,174.61,220],[116.54,146.83,174.61],[98,116.54,146.83],[110,138.59,164.81]];
   let ci=0;
   function chord(){
@@ -443,7 +872,6 @@ function buildMusic(){
     ci++;
   }
   chord();setInterval(chord,15000);
-  // 星尘泛音：D小调五声稀疏点缀
   const notes=[293.66,349.23,392,440,523.25,587.33];
   function ping(){
     if(!document.hidden){
@@ -472,27 +900,55 @@ function applyMusic(){
   }
 }
 document.getElementById('musicBtn').addEventListener('click',()=>{
-  musicOn=!musicOn;
-  try{localStorage.setItem(MUSIC_KEY,musicOn?'on':'off')}catch(e){}
-  applyMusic();
-  toast(musicOn?'背景音乐已开启':'背景音乐已关闭',2000);
+  P.bgmOn=!P.bgmOn;savePrefs();applyPrefs();
+  toast(P.bgmOn?'背景音乐已开启':'背景音乐已关闭',2000);
 });
-// 浏览器自动播放策略：首次任意手势时启动
 document.addEventListener('pointerdown',function once(){
   document.removeEventListener('pointerdown',once,true);
-  if(musicOn)applyMusic();
+  applyPrefs();
 },true);
-applyMusic();
+document.addEventListener('DOMContentLoaded',()=>applyPrefs());
+applyPrefs();
 
-/* ================= 仪式主流程 ================= */
+/* ================= 幕流转 ================= */
+document.getElementById('enter').addEventListener('click',()=>{
+  document.getElementById('qbox').value=S.question||"";
+  show('act2');
+});
+document.getElementById('lnkBack1').addEventListener('click',()=>show('act1'));
+document.getElementById('lnkWall').addEventListener('click',()=>{buildWall();show('act4')});
+document.getElementById('btnQuick').addEventListener('click',()=>{
+  S.mode='quick';S.question=document.getElementById('qbox').value.trim();
+  S.pool=shuffle(CARDS.map((_,i)=>i));
+  S.picked=[S.pool.shift()];S.revealed=null;
+  saveS();startCeremony(false);
+});
+document.getElementById('btnRitual').addEventListener('click',()=>{
+  const v=document.getElementById('qbox').value.trim();
+  if(!v){document.getElementById('qerr').classList.add('show');document.getElementById('qbox').focus();return}
+  document.getElementById('qerr').classList.remove('show');
+  S.mode='ritual';S.question=v;
+  S.pool=shuffle(CARDS.map((_,i)=>i));
+  S.picked=[];S.revealed=null;
+  saveS();startCeremony(true);
+});
+document.getElementById('qbox').addEventListener('input',()=>{document.getElementById('qerr').classList.remove('show')});
+
+/* ================= 长按仪式：三阶段反馈 ================= */
 const PRESS_MS=3000;
-let pressRAF=null,pressStart=0,pressing=false;
+let pressRAF=null,pressStart=0,pressing=false,autoPress=false;
 
 function startCeremony(isRitual){
   show('act3');
   const tip=document.getElementById('phaseTip'),sub=document.getElementById('phaseSub');
-  const pz=document.getElementById('pressZone'),sa=document.getElementById('shuffleArea'),pr=document.getElementById('pickRow'),rr=document.getElementById('resultRow'),ar=document.getElementById('afterRow'),qe=document.getElementById('qecho');
-  pz.style.display=isRitual?'block':'none';sa.style.display='none';pr.style.display='none';rr.style.display='none';ar.style.display='none';qe.style.display='none';
+  const pz=document.getElementById('pressZone'),sa=document.getElementById('shuffleArea');
+  const pr=document.getElementById('pickRow'),rr=document.getElementById('resultRow'),ar=document.getElementById('afterRow'),qe=document.getElementById('qecho');
+  const cr=document.getElementById('chosenRow'),pp=document.getElementById('pickProg'),ph=document.getElementById('pickHint'),cf=document.getElementById('confirmRow'),sc=document.getElementById('pickScroller');
+  pz.style.display=isRitual?'block':'none';
+  document.getElementById('noAccessBtn').style.display=isRitual?'block':'none';
+  sa.style.display='none';pr.style.display='none';rr.style.display='none';ar.style.display='none';qe.style.display='none';
+  cr.style.display='none';pp.style.display='none';ph.style.display='none';cf.style.display='none';sc.style.display='none';
+  pz.classList.remove('p1','p2','p3');
   ringSet(0);
   if(isRitual){
     tip.textContent="按住牌背三秒，感受一下它的能量。";
@@ -509,11 +965,50 @@ function ringSet(p){
   fg.setAttribute('stroke-dasharray',C);
   fg.setAttribute('stroke-dashoffset',C*(1-p));
 }
+function pressVisual(p){
+  const pz=document.getElementById('pressZone');
+  pz.classList.toggle('p1',p>0.05&&p<=0.4);
+  pz.classList.toggle('p2',p>0.4&&p<=0.75);
+  pz.classList.toggle('p3',p>0.75);
+}
+function spawnParticles(n){
+  const pz=document.getElementById('pressZone');
+  const r=pz.getBoundingClientRect();
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.className='pt';
+    const ang=Math.random()*Math.PI*2,dist=90+Math.random()*90;
+    d.style.left=(r.width/2+Math.cos(ang)*dist*0.9)+'px';
+    d.style.top=(r.height/2+Math.sin(ang)*dist*1.3)+'px';
+    d.style.setProperty('--dx',(-Math.cos(ang)*dist*0.9)+'px');
+    d.style.setProperty('--dy',(-Math.sin(ang)*dist*1.3)+'px');
+    d.style.animationDuration=(0.7+Math.random()*0.5)+'s';
+    pz.appendChild(d);
+    d.addEventListener('animationend',()=>d.remove());
+  }
+}
+let partTimer=null;
 function bindPress(){
   const pz=document.getElementById('pressZone');
-  pz._down=e=>{if(pressing)return;pressing=true;ensureAudio();pz.classList.add('pressing');pressStart=performance.now();tickPress()};
-  pz._up=()=>{if(!pressing)return;pressing=false;pz.classList.remove('pressing');cancelAnimationFrame(pressRAF);ringSet(0);
-    toast("松手了——能量散去，重新按住试试。",2200)};
+  pz._down=e=>{
+    if(pressing)return;
+    pressing=true;ensureAudio();energyStart();
+    pz.classList.add('pressing');pressStart=performance.now();
+    clearInterval(partTimer);
+    partTimer=setInterval(()=>{
+      const el=(performance.now()-pressStart)/PRESS_MS;
+      spawnParticles(el<0.4?2:(el<0.75?4:7));
+    },260);
+    tickPress();
+  };
+  pz._up=()=>{
+    if(!pressing)return;
+    pressing=false;
+    pz.classList.remove('pressing','p1','p2','p3');
+    cancelAnimationFrame(pressRAF);clearInterval(partTimer);
+    energyStop();ringSet(0);
+    toast("松手了——能量散去，重新按住试试。",2200);
+  };
   pz.removeEventListener('pointerdown',pz._down);pz.removeEventListener('pointerup',pz._up);pz.removeEventListener('pointercancel',pz._up);pz.removeEventListener('pointerleave',pz._up);
   pz.addEventListener('pointerdown',pz._down);pz.addEventListener('pointerup',pz._up);pz.addEventListener('pointercancel',pz._up);pz.addEventListener('pointerleave',pz._up);
   if(!pz._kb){
@@ -522,149 +1017,576 @@ function bindPress(){
     pz.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')pz._up()});
   }
 }
+document.getElementById('noAccessBtn').addEventListener('click',function(){
+  if(pressing)return;
+  this.disabled=true;autoPress=true;
+  pressing=true;ensureAudio();energyStart();
+  const pz=document.getElementById('pressZone');
+  pz.classList.add('pressing');pressStart=performance.now();
+  clearInterval(partTimer);
+  partTimer=setInterval(()=>{
+    const el=(performance.now()-pressStart)/PRESS_MS;
+    spawnParticles(el<0.4?2:(el<0.75?4:7));
+  },260);
+  tickPress();
+});
 function tickPress(){
   const el=(performance.now()-pressStart)/PRESS_MS;
-  if(el>=1){pressing=false;document.getElementById('pressZone').classList.remove('pressing');ringSet(1);
-    const tip=document.getElementById('phaseTip');tip.style.opacity=0;tip.textContent="洗牌中……";tip.style.opacity=1;
-    runShuffle(()=>openPickPhase());return}
-  ringSet(Math.min(el,1));
+  const p=Math.min(el,1);
+  ringSet(p);pressVisual(p);
+  if(el>=1){
+    pressing=false;autoPress=false;
+    clearInterval(partTimer);
+    document.getElementById('pressZone').classList.remove('pressing','p1','p2','p3');
+    document.getElementById('noAccessBtn').disabled=false;
+    // 完成瞬间：钟声 + 光环扩散
+    energyStop();ringSet(1);
+    bell();
+    const halo=document.getElementById('haloRing');
+    halo.classList.remove('go');void halo.offsetWidth;halo.classList.add('go');
+    const tip=document.getElementById('phaseTip');
+    tip.style.opacity=0;tip.textContent="洗牌中……";tip.style.opacity=1;
+    setTimeout(()=>runShuffle(()=>openPickPhase()),700);
+    return;
+  }
   pressRAF=requestAnimationFrame(tickPress);
 }
 function runShuffle(done){
   const pz=document.getElementById('pressZone'),sa=document.getElementById('shuffleArea');
   pz.style.display='none';sa.style.display='block';
-  sa.innerHTML='<div class="shCard" style="animation:shuffleL 1.9s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>'
-             +'<div class="shCard" style="animation:shuffleR 1.9s .12s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>'
-             +'<div class="shCard" style="animation:shuffleL 1.9s .24s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>';
-  setTimeout(()=>{sa.style.display='none';bell();setTimeout(done,600)},2000);
+  sa.innerHTML='<div class="shCard" style="animation:shuffleL 1.35s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>'
+             +'<div class="shCard" style="animation:shuffleR 1.35s .1s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>'
+             +'<div class="shCard" style="animation:shuffleL 1.35s .2s ease-in-out infinite"><img src="'+BACK_IMG+'"></div>';
+  setTimeout(()=>{sa.style.display='none';done()},1450);
 }
 
-/* ---------- 翻牌阶段 ---------- */
-let pickCount=0;
+/* ================= 21 选 3 ================= */
 function openPickPhase(){
   const tip=document.getElementById('phaseTip'),sub=document.getElementById('phaseSub');
-  tip.textContent="现在，翻开三张牌。";
-  sub.textContent="点选任意三个位置 · 同一轮不会重复";
-  const pr=document.getElementById('pickRow');
-  pr.style.display='flex';pr.innerHTML='';
-  pickCount=0;
-  const N=7;
-  for(let k=0;k<N;k++){
-    const cardIdx=S.pool[k];
+  tip.textContent="现在，从 21 张牌中选出三张。";
+  sub.textContent="点击牌背选择 · 点上方已选牌可撤销 · 同一轮不会重复";
+  const cr=document.getElementById('chosenRow'),pp=document.getElementById('pickProg'),ph=document.getElementById('pickHint');
+  const sc=document.getElementById('pickScroller'),pr=document.getElementById('pickRow');
+  cr.style.display='flex';pp.style.display='block';ph.style.display='block';sc.style.display='block';pr.style.display='flex';
+  sc.style.pointerEvents=''; // 恢复上一轮确认翻牌时禁用的交互
+  // 三个展示位
+  cr.innerHTML='';
+  for(let k=0;k<3;k++){
     const d=document.createElement('div');
-    d.className='slot';d.dataset.k=k;
-    d.innerHTML='<div class="slotInner"><div class="sface sback"><img src="'+BACK_IMG+'" alt="牌背"></div>'
-      +'<div class="sface sfront"><img src="'+CARDS[cardIdx].img+'" alt="'+CARDS[cardIdx].nm+'">'
+    d.className='chSlot';d.dataset.k=k;
+    d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
+    d.addEventListener('click',()=>{
+      if(!d.classList.contains('filled'))return;
+      const pos=parseInt(d.dataset.k);
+      const removed=S.picked.splice(pos,1);
+      toast('已撤销 '+CARDS[removed[0]].nm,1800);
+      saveS();renderPick();
+    });
+    cr.appendChild(d);
+  }
+  renderPick();
+  // 21 张牌背
+  pr.innerHTML='';
+  S.pool.forEach((cardIdx,k)=>{
+    const d=document.createElement('div');
+    d.className='slot';d.dataset.k=k;d.dataset.idx=cardIdx;
+    d.innerHTML='<div class="slotInner"><div class="sface sback"><img src="'+BACK_IMG+'" alt="牌背" draggable="false"></div>'
+      +'<div class="sface sfront"><img src="'+CARDS[cardIdx].img+'" alt="'+CARDS[cardIdx].nm+'" draggable="false">'
       +'<div class="sname"><span class="num">'+CARDS[cardIdx].num+'</span><span class="nm">'+CARDS[cardIdx].nm+'</span></div></div></div>';
     d.addEventListener('click',()=>{
-      if(d.classList.contains('open')||pickCount>=3)return;
-      d.classList.add('open');
-      S.picked.push(cardIdx);pickCount++;
-      saveS();
-      if(pickCount>=3){
-        pr.querySelectorAll('.slot:not(.open)').forEach(x=>x.classList.add('locked'));
-        setTimeout(renderResult,900);
-      }
+      if(document.getElementById('pickScroller')._dragMoved)return;
+      if(d.classList.contains('taken')||d.classList.contains('locked'))return;
+      if(S.picked.length>=3)return;
+      d.classList.add('taken');
+      S.picked.push(cardIdx);
+      sfxPick();
+      saveS();renderPick();
     });
     pr.appendChild(d);
+  });
+  // 恢复已有选择（刷新恢复）
+  if(S.picked&&S.picked.length){
+    S.picked.forEach(idx=>{
+      const slot=pr.querySelector('.slot[data-idx="'+idx+'"]');
+      if(slot)slot.classList.add('taken');
+    });
   }
 }
+function renderPick(){
+  const cr=document.getElementById('chosenRow');
+  const slots=cr.children;
+  for(let k=0;k<3;k++){
+    const d=slots[k];
+    const idx=S.picked[k];
+    if(idx!==undefined){
+      d.classList.add('filled');
+      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span>'
+        +'<img src="'+CARDS[idx].img+'" alt="'+CARDS[idx].nm+'">'
+        +'<span class="undo" title="撤销">×</span>';
+      d.querySelector('.undo').addEventListener('click',e=>{
+        e.stopPropagation();
+        S.picked.splice(k,1);
+        saveS();renderPick();
+      });
+    }else{
+      d.classList.remove('filled');
+      d.innerHTML='<span class="slotPos">'+POS_NAMES[k][2]+'</span><span class="slotLbl">'+(k+1)+' / 3</span>';
+    }
+  }
+  document.getElementById('pickProg').textContent='已 选 '+S.picked.length+' / 3';
+  const scroller=document.getElementById('pickScroller');
+  scroller.querySelectorAll('.slot').forEach(sl=>{
+    const taken=S.picked.includes(parseInt(sl.dataset.idx));
+    sl.classList.toggle('taken',taken);
+  });
+  const cf=document.getElementById('confirmRow');
+  cf.style.display=(S.picked.length===3)?'block':'none';
+}
+/* 鼠标滚轮横滑 + 按住拖拽浏览牌列 */
+(function(){
+  const sc=document.getElementById('pickScroller');
+  let down=false,startX=0,startScroll=0,moved=0;
+  sc.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+      e.preventDefault();
+      sc.scrollLeft+=e.deltaY;
+    }
+  },{passive:false});
+  sc.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return; // 触屏用原生滚动
+    e.preventDefault();
+    down=true;moved=0;startX=e.clientX;startScroll=sc.scrollLeft;
+    sc.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!down)return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>4)moved=Math.abs(dx);
+    sc.scrollLeft=startScroll-dx;
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!down)return;
+    down=false;sc.classList.remove('dragging');
+    if(moved>4){sc._dragMoved=true;setTimeout(()=>sc._dragMoved=false,120)}
+  });
+})();
+
+document.getElementById('confirmBtn').addEventListener('click',()=>{
+  if(S.picked.length!==3)return;
+  const cf=document.getElementById('confirmRow');
+  cf.style.display='none';
+  const scroller=document.getElementById('pickScroller');
+  scroller.style.pointerEvents='none';
+  sfxFlip();
+  S.picked.forEach((idx,k)=>{
+    const slot=scroller.querySelectorAll('.slot')[S.pool.indexOf(idx)];
+    if(slot){slot.classList.add('open');slot.classList.remove('taken')}
+  });
+  S.revealed=S.picked.slice();
+  saveS();
+  setTimeout(()=>{sfxFlip();renderResult()},1000);
+});
+
 function revealQuick(){
   const tip=document.getElementById('phaseTip'),sub=document.getElementById('phaseSub');
   tip.textContent="你的牌，翻开了。";sub.textContent="快速抽牌 · 一张";
   renderResult();
 }
 
-/* ================= 全屏故事层：页内打开 ================= */
-let storyReturn='act3';
-function openStoryInline(idx){
-  const c=CARDS[idx];
-  S.opened[idx]=true;saveS();
-  if(c.link.indexOf('http')===0){ // 外部在线故事（魔术师）：无法内嵌，新标签打开
-    window.open(c.link,'_blank');
-    toast('魔术师的故事在外部页面打开 · 关闭后回到本页即可',3200);
-    if(stage==='act3')renderResult(true);
-    else if(stage==='act4')buildWall();
-    return;
-  }
-  storyReturn=(stage==='act4')?'act4':'act3';
-  document.getElementById('backBtn').classList.remove('show');
-  document.getElementById('storyTitle').textContent=c.num+' · '+c.nm;
-  const v=document.getElementById('storyView'),f=document.getElementById('storyFrame'),ld=document.getElementById('storyLoad');
-  ld.style.display='flex';
-  f.onload=()=>{ld.style.display='none'};
-  v.classList.add('show');
-  f.src=c.link;
-}
-function closeStory(){
-  const v=document.getElementById('storyView');
-  v.classList.remove('show');
-  document.getElementById('storyFrame').src='about:blank';
-  document.getElementById('backBtn').classList.add('show');
-  if(storyReturn==='act4'){buildWall();show('act4')}
-  else{renderResult(true);show('act3')}
-}
-document.getElementById('storyBack').addEventListener('click',closeStory);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('storyView').classList.contains('show'))closeStory()});
-
-/* ---------- 结果视图 ---------- */
+/* ================= 结果视图（三牌叙事位置） ================= */
 function renderResult(noAnim){
   const pr=document.getElementById('pickRow'),pz=document.getElementById('pressZone'),sa=document.getElementById('shuffleArea');
   pz.style.display='none';sa.style.display='none';pr.style.display='none';
+  document.getElementById('chosenRow').style.display='none';
+  document.getElementById('pickProg').style.display='none';
+  document.getElementById('pickHint').style.display='none';
+  document.getElementById('pickScroller').style.display='none';
+  document.getElementById('confirmRow').style.display='none';
   const rr=document.getElementById('resultRow'),ar=document.getElementById('afterRow'),qe=document.getElementById('qecho');
   rr.style.display='flex';rr.innerHTML='';
   const rel=S.picked||[];
   rel.forEach((idx,n)=>{
     const c=CARDS[idx];
+    const pos=POS_NAMES[n]||['','POSITION','位置'];
     const opened=!!S.opened[idx],done=!!S.done[idx];
     const d=document.createElement('div');
-    d.className='resCard';d.style.animationDelay=(n*0.15)+'s';
+    d.className='resCard';d.style.animationDelay=(noAnim?0:n*0.15)+'s';
     if(noAnim){d.style.animation='none';d.style.opacity=1}
-    d.innerHTML='<img src="'+c.img+'" alt="'+c.nm+'">'
-      +'<div class="resInfo"><div class="num">'+c.num+(c.tag?' · '+c.tag:'')+'</div><div class="nm">'+c.nm+'</div>'
-      +'<div class="st">'+(done?'已体验':(opened?'已打开 · 尚未标记体验':'未打开'))+'</div></div>'
+    d.innerHTML='<img src="'+c.img+'" alt="'+c.nm+'" data-open="1">'
+      +'<div class="resInfo"><div class="resPos">'+pos[0]+' · '+pos[1]+' · '+pos[2]+'</div>'
+      +'<div class="num">'+c.num+' · '+c.en+'</div><div class="nm">'+c.nm+'</div>'
+      +'<div class="kw">'+c.kw.join(' · ')+'</div>'
+      +'<div class="st">'+(done?(S.interpreted[idx]?'已体验 · 解读已揭晓':'已体验'):(opened?'已进入 · 尚未确认完成':'未体验'))+'</div></div>'
       +'<div class="resBtns">'
       +'<button class="sbtn" data-act="go">进入故事</button>'
-      +(done?'':'<button class="sbtn ghost" data-act="done">标记为已体验</button>')
+      +(done?'':'<button class="sbtn ghost" data-act="done">确认完成</button>')
       +'</div>';
-    d.querySelector('[data-act="go"]').addEventListener('click',()=>{
-      openStoryInline(idx);
-    });
+    const go=d.querySelector('[data-act="go"]');
+    go.addEventListener('click',e=>{openStoryInline(idx,e.currentTarget.closest('.resCard').querySelector('img'))});
+    d.querySelector('img[data-open]').addEventListener('click',e=>{openStoryInline(idx,e.currentTarget)});
     const db=d.querySelector('[data-act="done"]');
     if(db)db.addEventListener('click',()=>{
-      S.done[idx]=true;saveS();renderResult(true);checkCompletion();
+      S.done[idx]=true;
+      const firstTime=!S.interpreted[idx];
+      S.interpreted[idx]=true;saveS();
+      renderResult(true);
+      if(firstTime){openCodex(idx)} // 首次完成：秘典揭晓解读，关闭后再判定
+      else checkCompletion();
     });
     rr.appendChild(d);
   });
   if(S.mode==='ritual'&&S.question){qe.style.display='block';qe.textContent="你当时问的是："+S.question}
   ar.style.display='flex';
   const tip=document.getElementById('phaseTip');
-  tip.textContent=(S.mode==='quick')?"你的一张牌":"你的三张牌";
-  document.getElementById('phaseSub').textContent="点击「进入故事」翻开它 · 回到本页可继续其余的牌";
+  tip.textContent=(S.mode==='quick')?"你的牌，翻开了。":"三牌旅程 · 起因 / 选择 / 回响";
+  document.getElementById('phaseSub').textContent="按任意顺序进入故事 · 返回后进度保留";
 }
 function checkCompletion(){
   const rel=S.picked||[];
   const allDone=(S.mode==='quick')?(rel.length>0&&S.done[rel[0]]):(rel.length>=3&&rel.every(i=>S.done[i]));
-  if(allDone){
-    toast(S.mode==='quick'?"这一张已经体验完成 —— 回到全体牌墙":"三张牌都已体验完成 —— 回到全体牌墙",3200);
+  if(!allDone)return;
+  if(S.mode==='ritual'){openResonance()}
+  else{
+    toast('这张牌的解读已揭晓 —— 前往古典艺术档案馆',3000);
     const veil=document.getElementById('veil');
     veil.classList.add('on');
     setTimeout(()=>{
-      S.mode=null;S.pool=[];S.picked=[];saveS();
-      buildWall();show('act4');
+      S.mode=null;S.pool=[];S.picked=[];S.revealed=null;saveS();
+      wallFilter='all';buildWall();show('act4');
       setTimeout(()=>veil.classList.remove('on'),400);
     },1400);
   }
 }
+
+/* ================= THE CODEX 古典秘典 · 单牌解读 ================= */
+let codexIdx=null;
+function openCodex(idx){
+  codexIdx=idx;
+  const c=CARDS[idx];
+  document.getElementById('cxImg').src=c.img;
+  document.getElementById('cxNum').textContent='ARCANA · '+c.num;
+  document.getElementById('cxEn').textContent=c.en;
+  document.getElementById('cxNm').textContent=c.nm;
+  const kw=document.getElementById('cxKw');
+  kw.innerHTML=c.kw.map(k=>'<span>'+k+'</span>').join('');
+  document.getElementById('cxSym').textContent=c.sym;
+  document.getElementById('cxRef').textContent='反思 · '+c.ref;
+  const cb=document.getElementById('cxCollect');
+  const collected=!!S.collected[idx];
+  cb.textContent=collected?'已收入收藏':'收藏这张牌';
+  cb.classList.toggle('collected',collected);
+  // 重新触发书页展开动画
+  const v=document.getElementById('codexView');
+  v.classList.remove('show');void v.offsetWidth;
+  v.classList.add('show');
+}
+function closeCodex(){
+  document.getElementById('codexView').classList.remove('show');
+  codexIdx=null;
+}
+document.getElementById('cxContinue').addEventListener('click',()=>{
+  closeCodex();
+  renderResult(true);
+  checkCompletion();
+});
+document.getElementById('cCodexClose').addEventListener('click',()=>{
+  closeCodex();
+  renderResult(true);
+  checkCompletion();
+});
+document.getElementById('cxCollect').addEventListener('click',function(){
+  if(codexIdx===null)return;
+  if(S.collected[codexIdx]){toast('这张牌已在你的收藏中',2000);return}
+  S.collected[codexIdx]=new Date().toISOString().slice(0,10);
+  saveS();
+  this.textContent='已收入收藏 · '+S.collected[codexIdx];
+  this.classList.add('collected');
+  toast('已收入 MY ARCANA 私人收藏',2400);
+});
+
+/* ================= THE RESONANCE 三牌共鸣 · 综合解读引擎（固定模板） ================= */
+function composeReading(idxs){
+  const cs=idxs.map(i=>CARDS[i]);
+  const pos=['起因','选择','回响'];
+  const seed=idxs.join('-').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  let n=seed;
+  const pick=arr=>arr[n++%arr.length];
+  // 逐牌串联
+  const flow=[
+    `旅程从「${cs[0].nm}」开始。作为起因，它带来的是${cs[0].kw.join('、')}——${cs[0].sym}`,
+    `行至中途，「${cs[1].nm}」站在${pos[1]}的位置上。它谈论的是${cs[1].kw.join('、')}：${cs[1].sym}`,
+    `旅程的尽头，「${cs[2].nm}」作为回响留下了${cs[2].kw.join('、')}——${cs[2].sym}`
+  ];
+  // 联系段：检测关键词交集
+  const shared=cs[0].kw.filter(k=>cs[1].kw.includes(k)||cs[2].kw.includes(k));
+  let link;
+  if(shared.length){
+    link=`三张牌共同指向「${shared.join('」「')}」。这不是巧合：当同一个词在起因、选择与回响中反复出现，它在提醒你，这条线索贯穿了整段旅程。`;
+  }else{
+    link=pick([
+      `三张牌的关键词看似各不相同，却像三条支流汇入同一条河：起因给出了处境，选择给出了回应，回响给出了余韵。`,
+      `它们的象征彼此错开，恰好构成一次完整的呼吸——发生、行动、沉淀。`,
+      `把三张牌并置来看，它们描述的是同一段路的三种天气：出发时的风、途中的光、抵达后的静。`
+    ]);
+  }
+  // 综合
+  const synth=pick([
+    `综合来看，这次旅程在讲述一个关于「${cs[0].kw[0]} → ${cs[1].kw[0]} → ${cs[2].kw[0]}」的过程：它未必对应某件具体的事，却精确地描摹了一种内在的节奏。`,
+    `合上三张牌，故事的重心渐渐清晰：真正在移动的不是牌面上的图案，而是观看图案的你。`,
+    `如果把这次旅程读作一幅三联画，它的主题或许是——让${cs[0].kw[0]}被看见，让${cs[1].kw[0]}被经历，让${cs[2].kw[0]}被安放。`
+  ]);
+  return {flow,link,synth,question:cs[2].ref};
+}
+let resOpen=false;
+function openResonance(){
+  const rel=(S.revealed&&S.revealed.length===3)?S.revealed:S.picked.slice(0,3);
+  // 解读版本稳定：同一轮（同三张牌同顺序）复用已保存的解读
+  const sig=rel.join('-');
+  if(!S.lastReading||S.lastReading.sig!==sig){
+    S.lastReading={sig,cards:rel.slice(),reading:composeReading(rel),date:new Date().toISOString().slice(0,10)};
+    saveS();
+  }
+  const R=S.lastReading.reading;
+  const stage=document.getElementById('resStage');
+  const cards=document.getElementById('resCards');
+  cards.innerHTML='';
+  rel.forEach((idx,k)=>{
+    const c=CARDS[idx];
+    const d=document.createElement('div');
+    d.className='resCardMini';
+    d.innerHTML='<img src="'+c.img+'" alt="'+c.nm+'"><div class="resPosLbl">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</div>';
+    d.addEventListener('click',()=>{
+      cards.querySelectorAll('.resCardMini').forEach(x=>x.classList.remove('sel'));
+      d.classList.add('sel');
+      showResText(POS_NAMES[k][0]+' · '+POS_NAMES[k][2]+' — '+c.nm,
+        c.kw.join(' · ')+'。'+c.sym,POS_NAMES[k][2]+'之问：'+c.ref);
+    });
+    cards.appendChild(d);
+  });
+  // 重置金线动画
+  const lines=document.getElementById('resLines');
+  lines.innerHTML=lines.innerHTML;
+  const tabs=document.getElementById('resTabs');
+  tabs.innerHTML='';
+  const tabDefs=[['共鸣','res'],['起因','p0'],['选择','p1'],['回响','p2']];
+  tabDefs.forEach(([label,key],i)=>{
+    const b=document.createElement('button');
+    b.className='rtab'+(i===0?' sel':'');
+    b.textContent=label;
+    b.addEventListener('click',()=>{
+      tabs.querySelectorAll('.rtab').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      if(key==='res'){showResText('三 牌 共 鸣',R.flow.join('。')+'。'+R.link+' '+R.synth,'回响之问：'+R.question)}
+      else{const c=CARDS[rel[parseInt(key[1])]];showResText(POS_NAMES[parseInt(key[1])][0]+' · '+POS_NAMES[parseInt(key[1])][2]+' — '+c.nm,c.kw.join(' · ')+'。'+c.sym,POS_NAMES[parseInt(key[1])][2]+'之问：'+c.ref)}
+    });
+    tabs.appendChild(b);
+  });
+  showResText('三 牌 共 鸣',R.flow.join('。')+'。'+R.link+' '+R.synth,'回响之问：'+R.question);
+  document.getElementById('resonanceView').classList.add('show');
+  document.getElementById('resonanceView').scrollTop=0;
+  resOpen=true;
+}
+function showResText(title,body,q){
+  const t=document.getElementById('resText');
+  t.classList.remove('show');
+  setTimeout(()=>{
+    t.innerHTML='<p class="rt">'+title+'</p><p>'+body+'</p><p style="margin-top:12px;font-style:italic;color:#a68d55">'+q+'</p>';
+    t.classList.add('show');
+  },250);
+}
+/* ================= THE LETTER 艺术来信 ================= */
+function openLetter(){
+  const J=S.lastJourney; if(!J)return;
+  const cs=J.cards.map(i=>CARDS[i]);
+  const R=J.reading;
+  document.getElementById('lpMini').innerHTML=cs.map(c=>'<img src="'+c.img+'" alt="'+c.nm+'">').join('');
+  const body=document.getElementById('lpBody');
+  const paras=[
+    '这一次的旅程，从「'+cs[0].nm+'」的'+cs[0].kw[0]+'开始——'+cs[0].sym,
+    '「'+cs[1].nm+'」站在选择的位置上。它谈论的是'+cs[1].kw.join('、')+'：'+cs[1].sym,
+    '而「'+cs[2].nm+'」是回响——'+cs[2].sym+'故事结束后仍在你心里轻轻作响的，就是它想留给你的东西。',
+    '三张牌放在一起看，讲述的是'+R.synth.replace('综合来看，','').replace('合上三张牌，','').replace('如果把这次旅程读作一幅三联画，它的主题或许是——',''),
+    R.question
+  ];
+  body.innerHTML=paras.map((p,i)=>i===paras.length-1?'<p class="lpQ">'+p+'</p>':'<p>'+p+'</p>').join('');
+  document.getElementById('lpSign').textContent='—— ARCANA · 命运之馆 ｜ Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date;
+  const lv=document.getElementById('letterView');
+  document.getElementById('envelopeWrap').style.display='flex';
+  const paper=document.getElementById('letterPaper');
+  paper.classList.remove('show');paper.style.display='none';
+  document.getElementById('letterSkip').style.display='block';
+  lv.classList.add('show');
+}
+document.getElementById('envelopeWrap').addEventListener('click',()=>{
+  document.getElementById('envelopeWrap').style.display='none';
+  const paper=document.getElementById('letterPaper');
+  paper.style.display='block';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>paper.classList.add('show')));
+});
+document.getElementById('letterSkip').addEventListener('click',()=>{
+  document.getElementById('envelopeWrap').style.display='none';
+  const paper=document.getElementById('letterPaper');
+  paper.style.display='block';paper.classList.add('show');
+  paper.querySelectorAll('.lpBody p').forEach(p=>{p.style.transition='none';p.style.opacity=1;p.style.transform='none'});
+  document.getElementById('lpMini').querySelectorAll('img').forEach(i=>{i.style.transition='none';i.style.opacity=1});
+});
+document.getElementById('letterContinue').addEventListener('click',()=>{
+  document.getElementById('letterView').classList.remove('show');
+  if(maReturn==='act6'&&S.lastJourney&&S.journeys&&S.journeys.some(j=>j.no===S.lastJourney.no)){
+    // 历史旅程重看：回到 MY ARCANA
+    maTab='J';show('act6');switchMA('J');
+  }else{
+    renderEpilogue();show('act5');
+  }
+});
+
+/* ================= EPILOGUE 旅程尾声 ================= */
+function renderEpilogue(){
+  const J=S.lastJourney; if(!J)return;
+  const cs=J.cards.map(i=>CARDS[i]);
+  document.getElementById('epCards').innerHTML=cs.map((c,k)=>'<div class="epCard"><img class="epImg" src="'+c.img+'" alt="'+c.nm+'">'
+    +'<div class="epPos">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</div>'
+    +'<div class="epNm">'+c.nm+'</div><div class="epKw">'+c.kw.join(' · ')+'</div></div>').join('');
+  document.getElementById('epMeta').textContent='Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date+(J.collected?' · 已收藏':'');
+  const R=J.reading;
+  document.getElementById('epReading').textContent=R.flow.join('。')+'。'+R.link+' '+R.synth;
+  document.getElementById('epLetterPreview').textContent='这封信已为本次旅程写好，随时可以重新展开阅读。';
+  document.getElementById('epThought').value=J.reflection||'';
+  document.getElementById('epCollectJourney').textContent=J.collected?'已收藏 · 取消收藏':'收藏本次旅程';
+}
+document.getElementById('epOpenLetter').addEventListener('click',()=>openLetter());
+document.getElementById('epSaveThought').addEventListener('click',()=>{
+  const v=document.getElementById('epThought').value.trim();
+  if(!S.lastJourney)return;
+  S.lastJourney.reflection=v;saveS();
+  toast(v?'感想已保存至本次旅程档案':'感想已清空',2200);
+});
+document.getElementById('epDelThought').addEventListener('click',()=>{
+  document.getElementById('epThought').value='';
+  if(S.lastJourney){S.lastJourney.reflection='';saveS()}
+  toast('感想已删除',2000);
+});
+document.getElementById('epCollectJourney').addEventListener('click',function(){
+  if(!S.lastJourney)return;
+  S.lastJourney.collected=!S.lastJourney.collected;saveS();
+  this.textContent=S.lastJourney.collected?'已收藏 · 取消收藏':'收藏本次旅程';
+  renderEpilogue();
+});
+document.getElementById('epNewJourney').addEventListener('click',()=>{
+  archiveJourney();show('act2');toast('开启新的三牌旅程',2200);
+});
+document.getElementById('epBackArchive').addEventListener('click',()=>{
+  archiveJourney();wallFilter='all';buildWall();show('act4');
+});
+
+/* ================= JOURNEY POSTCARD 纪念卡（Canvas） ================= */
+function wrapText(ctx,text,x,y,maxW,lh){
+  let line='',yy=y;
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);yy+=lh;line=ch}
+    else line+=ch;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy+lh;
+}
+async function drawPostcard(withThought){
+  const J=S.lastJourney; if(!J)return;
+  const cv=document.getElementById('pcCanvas'),ctx=cv.getContext('2d');
+  const W=1024,H=1536;
+  ctx.fillStyle='#0b0806';ctx.fillRect(0,0,W,H);
+  const grad=ctx.createRadialGradient(W/2,H*0.25,80,W/2,H*0.25,900);
+  grad.addColorStop(0,'rgba(33,24,15,.9)');grad.addColorStop(1,'rgba(11,8,6,1)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#c9a86a';ctx.lineWidth=2;ctx.strokeRect(34,34,W-68,H-68);
+  ctx.strokeStyle='rgba(201,168,106,.45)';ctx.lineWidth=1;ctx.strokeRect(46,46,W-92,H-92);
+  ctx.textAlign='center';ctx.fillStyle='#ecd39a';
+  ctx.font='400 44px "Songti SC","STSong",Georgia,serif';
+  ctx.fillText('A R C A N A',W/2,140);
+  ctx.font='400 20px Georgia,serif';ctx.fillStyle='#8a7040';
+  ctx.fillText('J O U R N E Y   A R C H I V E',W/2,180);
+  ctx.strokeStyle='rgba(201,168,106,.5)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W/2-120,210);ctx.lineTo(W/2+120,210);ctx.stroke();
+  const cw=250,ch=419,gap=36;
+  const total=cw*3+gap*2,sx=(W-total)/2;
+  const cs=J.cards.map(i=>CARDS[i]);
+  const imgs=await Promise.all(cs.map(c=>new Promise(res=>{
+    const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=c.img;
+  })));
+  imgs.forEach((im,i)=>{
+    const x=sx+i*(cw+gap),y=250;
+    if(im)ctx.drawImage(im,x,y,cw,ch);
+    else{ctx.fillStyle='#21180f';ctx.fillRect(x,y,cw,ch)}
+    ctx.strokeStyle='#c9a86a';ctx.lineWidth=1.5;ctx.strokeRect(x,y,cw,ch);
+    ctx.fillStyle='#ecd39a';ctx.font='400 19px "Songti SC","STSong",serif';
+    ctx.fillText(POS_NAMES[i][2],x+cw/2,y+ch+42);
+    ctx.fillStyle='#8a7040';ctx.font='400 15px "Songti SC","STSong",serif';
+    ctx.fillText(cs[i].kw.join(' · '),x+cw/2,y+ch+72);
+  });
+  ctx.textAlign='center';ctx.fillStyle='#ecd39a';ctx.font='400 22px "Songti SC","STSong",serif';
+  ctx.fillText('Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date,W/2,880);
+  ctx.fillStyle='#c8b98f';ctx.font='400 19px "Songti SC","STSong",serif';
+  let endY=wrapText(ctx,J.reading.synth,W/2,940,W-480,34);
+  if(withThought&&J.reflection){
+    ctx.fillStyle='#ecd39a';ctx.font='400 17px "Songti SC","STSong",serif';
+    ctx.fillText('· 你的感想 ·',W/2,endY+16);
+    ctx.fillStyle='#c8b98f';
+    endY=wrapText(ctx,'「'+J.reflection+'」',W/2,endY+52,W-480,32);
+  }
+  ctx.beginPath();ctx.arc(W/2,H-140,42,0,Math.PI*2);
+  ctx.fillStyle='#171009';ctx.fill();
+  ctx.strokeStyle='#c9a86a';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ecd39a';ctx.font='400 26px "Songti SC","STSong",serif';
+  ctx.fillText('✦',W/2,H-131);
+  ctx.fillStyle='#6e5c39';ctx.font='400 13px "Songti SC","STSong",serif';
+  ctx.fillText('A R C A N A · 命 运 之 馆',W/2,H-62);
+}
+document.getElementById('epPostcard').addEventListener('click',async()=>{
+  await drawPostcard(document.getElementById('pcWithThought').checked);
+  document.getElementById('postcardView').classList.add('show');
+});
+document.getElementById('pcClose').addEventListener('click',()=>document.getElementById('postcardView').classList.remove('show'));
+document.getElementById('pcExport').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.download='ARCANA-JOURNEY-'+String(S.lastJourney?S.lastJourney.no:0).padStart(3,'0')+'.png';
+  a.href=document.getElementById('pcCanvas').toDataURL('image/png');
+  a.click();
+  toast('纪念卡已导出',2200);
+});
+
+/* ================= 完成旅程 → 来信 → 尾声 ================= */
+function archiveJourney(){
+  if(S.lastJourney){
+    if(!S.journeys)S.journeys=[];
+    S.journeys.push(S.lastJourney); // 历史档案（阶段4 MY ARCANA 展示）
+  }
+  S.mode=null;S.pool=[];S.picked=[];S.revealed=null;S.lastReading=null;S.lastJourney=null;
+  saveS();
+}
+document.getElementById('resFinishBtn').addEventListener('click',()=>{
+  document.getElementById('resonanceView').classList.remove('show');
+  resOpen=false;
+  if(!S.journeyNo)S.journeyNo=0;
+  S.journeyNo++;
+  const rel=(S.revealed&&S.revealed.length===3)?S.revealed:S.picked.slice(0,3);
+  S.lastJourney={
+    no:S.journeyNo,
+    date:new Date().toISOString().slice(0,10),
+    cards:rel.slice(),
+    reading:S.lastReading?S.lastReading.reading:composeReading(rel),
+    letter:null,reflection:'',collected:false
+  };
+  saveS();
+  openLetter();
+});
 document.getElementById('btnAgain').addEventListener('click',()=>{show('act2');document.getElementById('qbox').value=S.question||""});
 document.getElementById('btnBrowse2').addEventListener('click',()=>{buildWall();show('act4')});
 
-/* ================= 第四幕：全体牌墙 ================= */
+/* ================= 第四幕：古典艺术档案馆 ================= */
 let wallFilter='all';
 function buildWall(){
   const wall=document.getElementById('wall');
   wall.innerHTML='';
-  const list=CARDS.map((c,i)=>i).filter(i=>wallFilter==='all'||!S.done[i]);
+  const list=CARDS.map((_,i)=>i).filter(i=>wallFilter==='all'||!S.done[i]);
   const empty=document.getElementById('wallEmpty');
   empty.style.display=(wallFilter==='undone'&&list.length===0)?'block':'none';
   list.forEach((idx,n)=>{
@@ -677,13 +1599,12 @@ function buildWall(){
       +'<div class="wface wback"><img src="'+BACK_IMG+'" alt="牌背"></div>'
       +'<div class="wface wfront"><img src="'+c.img+'" alt="'+c.nm+'">'
       +(c.tag?'<span class="wtag">'+c.tag+'</span>':'')
-      +(done?'<span class="wbadge done">已体验</span>':(opened?'<span class="wbadge open">已打开</span>':''))
-      +'<div class="wname"><span class="num">'+c.num+'</span><span class="nm">'+c.nm+'</span></div></div></div>';
-    d.addEventListener('click',()=>{openStoryInline(idx)});
+      +(done?'<span class="wbadge done">已体验</span>':(opened?'<span class="wbadge open">已进入</span>':''))
+      +'<div class="wname"><span class="num">'+c.num+' · '+c.en+'</span><span class="nm">'+c.nm+'</span></div></div></div>';
+    d.addEventListener('click',e=>{openStoryInline(idx,e.currentTarget.querySelector('.wfront'))});
     wall.appendChild(d);
   });
-  const fb=document.getElementById('filterBtn');
-  fb.textContent=(wallFilter==='all')?'只看未体验':'查看全部';
+  document.getElementById('filterBtn').textContent=(wallFilter==='all')?'只看未体验':'查看全部';
 }
 document.getElementById('filterBtn').addEventListener('click',()=>{
   wallFilter=(wallFilter==='all')?'undone':'all';
@@ -696,14 +1617,161 @@ document.getElementById('askAgainBtn').addEventListener('click',()=>{
   toast('写下新的问题，开始新一轮',2400);
 });
 
+/* ================= 全屏故事层 + 穿越转场 ================= */
+let storyReturn='act3',storyRect=null,storyIdx=null,storyTimer=null;
+function openStoryInline(idx,fromEl){
+  const c=CARDS[idx];
+  S.opened[idx]=true;saveS();
+  storyReturn=(stage==='act4')?'act4':'act3';
+  storyIdx=idx;
+  storyRect=fromEl?fromEl.getBoundingClientRect():null;
+  document.getElementById('backBtn').classList.remove('show');
+  document.getElementById('storyTitle').textContent=c.num+' · '+c.nm+' · '+c.en;
+  const flash=document.getElementById('storyFlash');
+  const fimg=flash.querySelector('img');
+  fimg.src=c.img;
+  if(storyRect){
+    flash.style.transition='none';
+    flash.style.top=storyRect.top+'px';flash.style.left=storyRect.left+'px';
+    flash.style.width=storyRect.width+'px';flash.style.height=storyRect.height+'px';
+    flash.style.opacity='1';
+    requestAnimationFrame(()=>{
+      flash.style.transition='all .7s cubic-bezier(.35,.7,.3,1)';
+      flash.style.top='0px';flash.style.left='0px';
+      flash.style.width='100vw';flash.style.height='100vh';
+    });
+    storyTimer=setTimeout(()=>showStoryFrame(c),720);
+  }else{
+    showStoryFrame(c);
+  }
+}
+function showStoryFrame(c){
+  const v=document.getElementById('storyView'),f=document.getElementById('storyFrame'),ld=document.getElementById('storyLoad'),er=document.getElementById('storyErr');
+  const flash=document.getElementById('storyFlash');
+  ld.style.display='flex';er.style.display='none';
+  f.onload=()=>{ld.style.display='none';
+    setTimeout(()=>{flash.style.transition='opacity .45s';flash.style.opacity='0'},150);
+  };
+  f.onerror=()=>{ld.style.display='none';er.style.display='flex'};
+  clearTimeout(storyTimer);
+  storyTimer=setTimeout(()=>{if(ld.style.display!=='none'){ld.style.display='none';er.style.display='flex'}},15000);
+  document.getElementById('storyRetry').onclick=()=>{
+    er.style.display='none';ld.style.display='flex';
+    f.src=c.link+'?r='+Date.now();
+  };
+  v.classList.add('show');
+  if(f.src!==c.link)f.src=c.link;
+}
+function closeStory(){
+  const v=document.getElementById('storyView');
+  const flash=document.getElementById('storyFlash');
+  document.getElementById('storyFrame').src='about:blank';
+  v.classList.remove('show');
+  if(storyRect){
+    flash.style.transition='none';
+    flash.style.opacity='1';
+    flash.style.top=storyRect.top+'px';flash.style.left=storyRect.left+'px';
+    flash.style.width=storyRect.width+'px';flash.style.height=storyRect.height+'px';
+    setTimeout(()=>{flash.style.opacity='0';},520);
+  }
+  if(storyReturn==='act4'){buildWall();show('act4',true)}
+  else{renderResult(true);show('act3',true)}
+}
+document.getElementById('storyBack').addEventListener('click',closeStory);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('storyView').classList.contains('show'))closeStory()});
+
+/* ================= MY ARCANA 个人空间 ================= */
+let maTab='J',maReturn='act1';
+function openMyArcana(){
+  maReturn=stage;
+  show('act6');
+  switchMA('J'); // 每次进入默认展示 MY JOURNEYS
+}
+function switchMA(tab){
+  maTab=tab;
+  ['J','C','P'].forEach(k=>{
+    document.getElementById('maPane'+k).style.display=(k===tab)?(k==='J'?'flex':'block'):'none';
+  });
+  document.getElementById('maTabJ').style.borderColor=tab==='J'?'var(--gold-b)':'';
+  document.getElementById('maTabC').style.borderColor=tab==='C'?'var(--gold-b)':'';
+  document.getElementById('maTabP').style.borderColor=tab==='P'?'var(--gold-b)':'';
+  renderMA();
+}
+function renderMA(){
+  if(maTab==='J')renderMAJourneys();
+  else if(maTab==='C')renderMACollection();
+}
+function renderMAJourneys(){
+  const pane=document.getElementById('maPaneJ');
+  const list=S.journeys||[];
+  if(!list.length){pane.innerHTML='<p class="maEmpty">还没有完成的旅程 —— 完成一次三牌仪式后，它会作为独立档案收藏在这里。</p>';return}
+  pane.innerHTML='';
+  list.slice().sort((a,b)=>b.no-a.no).forEach(J=>{
+    const d=document.createElement('div');
+    d.className='maJourney';
+    const cards=J.cards.map(i=>'<img src="'+CARDS[i].img+'" alt="'+CARDS[i].nm+'">').join('');
+    d.innerHTML='<div class="maJHead"><span class="jno">Journey No.'+String(J.no).padStart(3,'0')+'</span>'
+      +'<span class="jmeta">'+J.date+(J.collected?' · 已收藏':'')+'</span>'
+      +(J.collected?'<span class="jbadge">收藏</span>':'')+'</div>'
+      +'<div class="maCards">'+cards+'</div>'
+      +'<div class="maDetail"><p class="dt">综合解读</p><p>'+(J.reading.flow.join('。')+'。'+J.reading.link+' '+J.reading.synth)+'</p>'
+      +'<p class="dt">艺术来信</p><p>'+(J.letter?J.letter:'这封信已随旅程封存。')+'</p>'
+      +'<p class="dt">个人感想</p><p>'+(J.reflection?J.reflection:'（未留下感想）')+'</p>'
+      +'<div class="epRow"><button class="sbtn" data-a="letter">重看来信</button>'
+      +'<button class="sbtn" data-a="postcard">纪念卡</button>'
+      +'<button class="sbtn ghost" data-a="del">删除记录</button></div></div>';
+    d.addEventListener('click',()=>d.classList.toggle('expanded'));
+    d.querySelector('[data-a="letter"]').addEventListener('click',e=>{
+      e.stopPropagation();
+      S.lastJourney=J;openLetter();
+    });
+    d.querySelector('[data-a="postcard"]').addEventListener('click',async e=>{
+      e.stopPropagation();
+      S.lastJourney=J;
+      await drawPostcard(false);
+      document.getElementById('postcardView').classList.add('show');
+    });
+    d.querySelector('[data-a="del"]').addEventListener('click',e=>{
+      e.stopPropagation();
+      const i=S.journeys.findIndex(x=>x.no===J.no);
+      if(i>=0)S.journeys.splice(i,1);
+      saveS();renderMA();
+      toast('记录已删除',2000);
+    });
+    pane.appendChild(d);
+  });
+}
+function renderMACollection(){
+  const grid=document.getElementById('maColGrid');
+  const entries=Object.entries(S.collected||{}).sort((a,b)=>b[1].localeCompare(a[1]));
+  document.getElementById('maColEmpty').style.display=entries.length?'none':'block';
+  grid.innerHTML='';
+  entries.forEach(([idx,date])=>{
+    const c=CARDS[parseInt(idx)];
+    if(!c)return;
+    const d=document.createElement('div');
+    d.className='maCol';
+    d.innerHTML='<img src="'+c.img+'" alt="'+c.nm+'"><div class="mcnm">'+c.num+' · '+c.nm+'</div><div class="mcdate">收藏于 '+date+'</div>';
+    d.addEventListener('click',()=>openStoryInline(parseInt(idx),d.querySelector('img')));
+    grid.appendChild(d);
+  });
+}
+document.getElementById('maTabJ').addEventListener('click',()=>switchMA('J'));
+document.getElementById('maTabC').addEventListener('click',()=>switchMA('C'));
+document.getElementById('maTabP').addEventListener('click',()=>switchMA('P'));
+document.getElementById('maBtn').addEventListener('click',openMyArcana);
+document.getElementById('lnkMyArcana').addEventListener('click',openMyArcana);
+document.getElementById('lnkArchive1').addEventListener('click',()=>{buildWall();show('act4')});
+// 偏好控件
+document.getElementById('pfBgm').addEventListener('change',e=>{P.bgmOn=e.target.checked;savePrefs();applyPrefs()});
+document.getElementById('pfMute').addEventListener('change',e=>{P.muted=e.target.checked;savePrefs();applyPrefs()});
+document.getElementById('pfReduced').addEventListener('change',e=>{P.reduced=e.target.checked;savePrefs();applyPrefs()});
+document.getElementById('pfBgmVol').addEventListener('input',e=>{P.bgmVol=+e.target.value;savePrefs();applyPrefs()});
+document.getElementById('pfSfxVol').addEventListener('input',e=>{P.sfxVol=+e.target.value;savePrefs();applyPrefs()});
+
 /* ================= 启动：恢复上次轮次 ================= */
 (function(){
-  if(S.mode&&S.picked&&S.picked.length&&hasUnfinished()){
-    renderResult();show('act3');
-    toast("已恢复上次的抽牌进度",2600);
-  }else{
-    show('act1');
-  }
+  show('act1'); // 每次打开都是全新体验
 })();
 </script>
 </body>
