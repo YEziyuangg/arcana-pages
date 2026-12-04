@@ -34,6 +34,10 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #backBtn:hover{background:rgba(201,168,106,.15);box-shadow:0 0 18px rgba(201,168,106,.3)}
 #backBtn svg{width:14px;height:14px}
 #backBtn.show{display:inline-flex}
+#musicBtn{position:fixed;top:22px;right:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:rgba(11,8,6,.65);border:1px solid rgba(201,168,106,.55);color:var(--gold-b);font-size:19px;line-height:1;cursor:pointer;transition:all .35s;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#musicBtn.show{display:flex}
+#musicBtn:hover{background:rgba(201,168,106,.15);box-shadow:0 0 18px rgba(201,168,106,.3)}
+#musicBtn.off{opacity:.5;border-color:rgba(201,168,106,.3)}
 
 /* ---------- 第一幕：序幕（沿用现版） ---------- */
 #act1 .inner{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -153,6 +157,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
   <svg viewBox="0 0 24 24" fill="none" stroke="#ecd39a" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg>
   <span id="backTxt">返 回</span>
 </button>
+<button id="musicBtn" aria-label="背景音乐开关" title="背景音乐">♫</button>
 
 <!-- 第一幕 · 序幕（沿用现版） -->
 <section id="act1" class="act show">
@@ -287,6 +292,7 @@ function show(id){
     b.classList.add('show');
     document.getElementById('backTxt').textContent=(id==='act4')?'返回选牌':'返 回';
   }
+  document.getElementById('musicBtn').classList.toggle('show',true);
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
   if(stage==='act2'){show('act1')}
@@ -358,6 +364,98 @@ function bell(){
     });
   }catch(e){/* 静音或失败：按动画结束开放抽牌 */}
 }
+
+/* ================= 背景音乐（WebAudio 程序化生成 · D小调氛围） ================= */
+const MUSIC_KEY='arcana_music_v1';
+let musicOn=true;
+try{musicOn=localStorage.getItem(MUSIC_KEY)!=='off'}catch(e){}
+let musicBuilt=false,mMaster=null;
+function makeIR(c,sec){
+  const rate=c.sampleRate,len=Math.floor(rate*sec),buf=c.createBuffer(2,len,rate);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  return buf;
+}
+function buildMusic(){
+  if(musicBuilt)return;
+  const c=ensureAudio();if(!c)return;
+  musicBuilt=true;
+  mMaster=c.createGain();mMaster.gain.value=0.0001;
+  mMaster.gain.linearRampToValueAtTime(0.9,c.currentTime+5);
+  mMaster.connect(c.destination);
+  const conv=c.createConvolver();conv.buffer=makeIR(c,3.2);
+  const wet=c.createGain();wet.gain.value=0.55;
+  mMaster.connect(conv);conv.connect(wet);wet.connect(c.destination);
+  const bus=c.createGain();bus.gain.value=1;bus.connect(mMaster);bus.connect(conv);
+  // 低音持续音 D2+A2，缓慢失谐漂移
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;lp.connect(bus);
+  [[73.42,.05],[110,.032]].forEach(pair=>{
+    const f=pair[0],g0=pair[1];
+    const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;
+    const g=c.createGain();g.gain.value=g0;
+    const lfo=c.createOscillator();lfo.frequency.value=0.06+Math.random()*0.05;
+    const lg=c.createGain();lg.gain.value=f*0.004;
+    lfo.connect(lg);lg.connect(o.frequency);
+    o.connect(g);g.connect(lp);o.start();lfo.start();
+  });
+  // 和弦垫：Dm → Bb → Gm → A，缓慢交叠
+  const chords=[[146.83,174.61,220],[116.54,146.83,174.61],[98,116.54,146.83],[110,138.59,164.81]];
+  let ci=0;
+  function chord(){
+    const t=c.currentTime;
+    chords[ci%chords.length].forEach(f=>{
+      const o=c.createOscillator();o.type='triangle';o.frequency.value=f;
+      o.detune.value=Math.random()*8-4;
+      const g=c.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(0.05,t+5);
+      g.gain.setValueAtTime(0.05,t+13);
+      g.gain.linearRampToValueAtTime(0.0001,t+19);
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+19.5);
+    });
+    ci++;
+  }
+  chord();setInterval(chord,15000);
+  // 星尘泛音：D小调五声稀疏点缀
+  const notes=[293.66,349.23,392,440,523.25,587.33];
+  function ping(){
+    if(!document.hidden){
+      const f=notes[Math.floor(Math.random()*notes.length)]*(Math.random()<0.3?2:1);
+      const t=c.currentTime;
+      const o=c.createOscillator();o.type='sine';o.frequency.value=f;
+      const g=c.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.04,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0004,t+3.2);
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+3.4);
+    }
+    setTimeout(ping,1800+Math.random()*3400);
+  }
+  setTimeout(ping,1200);
+}
+function applyMusic(){
+  const b=document.getElementById('musicBtn');
+  b.classList.toggle('off',!musicOn);
+  b.textContent=musicOn?'♫':'♪';
+  if(musicOn){
+    if(!musicBuilt)buildMusic();
+    else if(mMaster&&actx)mMaster.gain.setTargetAtTime(0.9,actx.currentTime,0.6);
+  }else if(mMaster&&actx){
+    mMaster.gain.setTargetAtTime(0.0001,actx.currentTime,0.4);
+  }
+}
+document.getElementById('musicBtn').addEventListener('click',()=>{
+  musicOn=!musicOn;
+  try{localStorage.setItem(MUSIC_KEY,musicOn?'on':'off')}catch(e){}
+  applyMusic();
+  toast(musicOn?'背景音乐已开启':'背景音乐已关闭',2000);
+});
+// 浏览器自动播放策略：首次任意手势时启动
+document.addEventListener('pointerdown',function once(){
+  document.removeEventListener('pointerdown',once,true);
+  if(musicOn)applyMusic();
+},true);
+applyMusic();
 
 /* ================= 仪式主流程 ================= */
 const PRESS_MS=3000;
