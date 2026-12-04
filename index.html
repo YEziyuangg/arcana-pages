@@ -109,8 +109,9 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #act4 .head{position:sticky;top:0;z-index:5;padding:26px 0 14px;text-align:center;background:linear-gradient(var(--night) 55%,transparent);pointer-events:none}
 #act4 .head h2{font-size:clamp(20px,3vw,30px);letter-spacing:.4em;text-indent:.4em;color:var(--gold-b);font-weight:400;text-shadow:0 0 24px rgba(201,168,106,.3)}
 #act4 .head p{margin-top:8px;font-size:12px;letter-spacing:.35em;color:#8a7040}
-#filterBtn{position:sticky;top:86px;z-index:6;display:block;margin:0 auto 6px;background:rgba(11,8,6,.7);border:1px solid rgba(201,168,106,.55);color:var(--gold-b);font-family:var(--serif);font-size:12px;letter-spacing:.25em;padding:8px 22px;cursor:pointer;border-radius:2px;transition:all .3s;backdrop-filter:blur(4px)}
-#filterBtn:hover{background:rgba(201,168,106,.14)}
+#wallTools{position:sticky;top:86px;z-index:6;display:flex;gap:12px;justify-content:center;margin-bottom:6px}
+.wtool{background:rgba(11,8,6,.7);border:1px solid rgba(201,168,106,.55);color:var(--gold-b);font-family:var(--serif);font-size:12px;letter-spacing:.25em;padding:8px 22px;cursor:pointer;border-radius:2px;transition:all .3s;backdrop-filter:blur(4px)}
+.wtool:hover{background:rgba(201,168,106,.14)}
 #wall{max-width:1280px;margin:0 auto;padding:16px 4vw 6vh;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,26px)}
 .wcard{aspect-ratio:2/3.35;position:relative;perspective:1100px;cursor:pointer;opacity:0;transform:translateY(30px);animation:riseIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes riseIn{to{opacity:1;transform:none}}
@@ -211,7 +212,10 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
     <h2>选 择 你 的 命 运</h2>
     <p>每 张 牌 都 完 整 展 示 · 点 击 进 入 它 的 世 界</p>
   </div>
-  <button id="filterBtn">只看未体验</button>
+  <div id="wallTools">
+    <button id="askAgainBtn" class="wtool">重新问牌</button>
+    <button id="filterBtn" class="wtool">只看未体验</button>
+  </div>
   <div id="wall"></div>
   <p id="wallEmpty">还没有已体验的记录 —— 翻开一张牌，开始你的故事。</p>
   <p class="foot">ARCANA · 命运之馆</p>
@@ -534,6 +538,12 @@ function buildWall(){
 document.getElementById('filterBtn').addEventListener('click',()=>{
   wallFilter=(wallFilter==='all')?'undone':'all';
   buildWall();
+});
+document.getElementById('askAgainBtn').addEventListener('click',()=>{
+  if(hasUnfinished())toast('上一轮已保存，提交新一轮后会覆盖它',2800);
+  document.getElementById('qbox').value=S.question||"";
+  show('act2');
+  toast('写下新的问题，开始新一轮',2400);
 });
 
 /* ================= 启动：恢复上次轮次 ================= */
