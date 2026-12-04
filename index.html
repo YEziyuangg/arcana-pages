@@ -608,7 +608,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 <!-- 全屏故事层 -->
 <div id="storyView">
   <iframe id="storyFrame" title="卡牌故事" src="about:blank"></iframe>
-  <div id="storyLoad"><div class="ring"></div><p>命 运 之 页 翻 开 中 …</p></div>
+  <div id="storyLoad"><div class="ring"></div><p>命 运 之 页 翻 开 中 …</p><p style="font-size:11px;color:#6e5c39;letter-spacing:.15em">部分故事页含大量画作，首次打开需要数秒，请稍候</p></div>
   <div id="storyErr"><p>这一页命运暂时没有翻开。</p><button class="sbtn" id="storyRetry">重 试</button></div>
   <div id="storyBar">
     <button id="storyBack">
@@ -662,6 +662,7 @@ try{
   const raw=localStorage.getItem('arcana_prefs_v1');
   if(raw)P=Object.assign(P,JSON.parse(raw));
   else if(localStorage.getItem(MUSIC_KEY)==='off')P.bgmOn=false;
+  localStorage.removeItem('arcana_round_v1');localStorage.removeItem('arcana_round_v2'); // 清除旧版持久化进度
 }catch(e){}
 function savePrefs(){try{localStorage.setItem('arcana_prefs_v1',JSON.stringify(P))}catch(e){}}
 function applyPrefs(){
@@ -707,18 +708,8 @@ function applyPrefs(){
 
 /* ================= 状态（v2：区分 opened/done/interpreted/collected） ================= */
 let S={mode:null,question:"",pool:[],picked:[],revealed:null,opened:{},done:{},interpreted:{},collected:{}};
-function saveS(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
-function loadS(){
-  try{
-    const r=localStorage.getItem(LS_KEY);
-    if(r)S=Object.assign(S,JSON.parse(r));
-    else{
-      const old=localStorage.getItem('arcana_round_v1');
-      if(old){const o=JSON.parse(old);S.opened=o.opened||{};S.done=o.done||{};localStorage.removeItem('arcana_round_v1');saveS()}
-    }
-  }catch(e){}
-}
-loadS();
+function saveS(){/* 进度仅保留在当前页面内存中：刷新或关闭后即为全新体验 */}
+function loadS(){/* 不从 localStorage 恢复任何浏览/体验记录 */}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ================= 幕切换 ================= */
@@ -1780,23 +1771,7 @@ document.getElementById('pfSfxVol').addEventListener('input',e=>{P.sfxVol=+e.tar
 
 /* ================= 启动：恢复上次轮次 ================= */
 (function(){
-  if(S.mode&&S.picked&&S.picked.length){
-    if(S.revealed||hasUnfinished()){
-      renderResult(true);show('act3');
-      toast('已恢复上次的抽牌进度',2600);
-      return;
-    }
-    if(S.mode==='ritual'){ // 选择中断：恢复选牌阶段
-      startCeremony(true);
-      // 直接跳到选牌阶段（已长按完成过的轮次）
-      document.getElementById('pressZone').style.display='none';
-      document.getElementById('noAccessBtn').style.display='none';
-      openPickPhase();
-      toast('已恢复上次的选择进度',2600);
-      return;
-    }
-  }
-  show('act1');
+  show('act1'); // 每次打开都是全新体验
 })();
 </script>
 </body>
