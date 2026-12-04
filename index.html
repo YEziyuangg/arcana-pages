@@ -136,6 +136,19 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #act4 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
 #wallEmpty{display:none;text-align:center;padding:60px 0 80px;font-size:14px;color:#8a7040;letter-spacing:.25em}
 
+/* ---------- 全屏故事层（页内打开，不再跳转） ---------- */
+#storyView{position:fixed;inset:0;z-index:70;display:none;background:var(--night)}
+#storyView.show{display:block}
+#storyFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--night)}
+#storyBar{position:fixed;top:0;left:0;right:0;z-index:72;height:54px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(rgba(11,8,6,.96) 30%,rgba(11,8,6,.72) 70%,transparent);pointer-events:none}
+#storyBar>*{pointer-events:auto}
+#storyBack{background:rgba(11,8,6,.78);border:1px solid rgba(201,168,106,.6);color:var(--gold-b);font-family:var(--serif);font-size:13px;letter-spacing:.2em;padding:8px 16px 8px 12px;cursor:pointer;border-radius:2px;display:inline-flex;align-items:center;gap:6px;transition:all .3s}
+#storyBack:hover{background:rgba(201,168,106,.16);box-shadow:0 0 16px rgba(201,168,106,.3)}
+#storyTitle{font-size:14px;color:var(--gold-b);letter-spacing:.3em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#storyLoad{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:var(--night);z-index:71;color:var(--gold-b);font-size:14px;letter-spacing:.3em}
+#storyLoad .ring{width:34px;height:34px;border:2px solid rgba(201,168,106,.25);border-top-color:var(--gold-b);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 /* ---------- 转场与提示 ---------- */
 #veil{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(20,14,6,.9),rgba(5,3,1,.98));transition:opacity .5s}
 #veil.on{opacity:1}
@@ -226,6 +239,19 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
   <p class="foot">ARCANA · 命运之馆</p>
 </section>
 
+<!-- 全屏故事层：所有故事页在本页内打开 -->
+<div id="storyView">
+  <iframe id="storyFrame" title="卡牌故事" src="about:blank"></iframe>
+  <div id="storyLoad"><div class="ring"></div><p>命 运 之 页 翻 开 中 …</p></div>
+  <div id="storyBar">
+    <button id="storyBack">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ecd39a" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg>
+      返回选牌
+    </button>
+    <span id="storyTitle"></span>
+  </div>
+</div>
+
 <div id="veil"><p class="vmsg">命 运 正 在 翻 开</p></div>
 <div id="toast"></div>
 
@@ -295,6 +321,7 @@ function show(id){
   document.getElementById('musicBtn').classList.toggle('show',true);
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
+  if(document.getElementById('storyView').classList.contains('show')){closeStory();return}
   if(stage==='act2'){show('act1')}
   else if(stage==='act3'){show('act2')}
   else if(stage==='act4'){
@@ -548,6 +575,38 @@ function revealQuick(){
   renderResult();
 }
 
+/* ================= 全屏故事层：页内打开 ================= */
+let storyReturn='act3';
+function openStoryInline(idx){
+  const c=CARDS[idx];
+  S.opened[idx]=true;saveS();
+  if(c.link.indexOf('http')===0){ // 外部在线故事（魔术师）：无法内嵌，新标签打开
+    window.open(c.link,'_blank');
+    toast('魔术师的故事在外部页面打开 · 关闭后回到本页即可',3200);
+    if(stage==='act3')renderResult(true);
+    else if(stage==='act4')buildWall();
+    return;
+  }
+  storyReturn=(stage==='act4')?'act4':'act3';
+  document.getElementById('backBtn').classList.remove('show');
+  document.getElementById('storyTitle').textContent=c.num+' · '+c.nm;
+  const v=document.getElementById('storyView'),f=document.getElementById('storyFrame'),ld=document.getElementById('storyLoad');
+  ld.style.display='flex';
+  f.onload=()=>{ld.style.display='none'};
+  v.classList.add('show');
+  f.src=c.link;
+}
+function closeStory(){
+  const v=document.getElementById('storyView');
+  v.classList.remove('show');
+  document.getElementById('storyFrame').src='about:blank';
+  document.getElementById('backBtn').classList.add('show');
+  if(storyReturn==='act4'){buildWall();show('act4')}
+  else{renderResult(true);show('act3')}
+}
+document.getElementById('storyBack').addEventListener('click',closeStory);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('storyView').classList.contains('show'))closeStory()});
+
 /* ---------- 结果视图 ---------- */
 function renderResult(noAnim){
   const pr=document.getElementById('pickRow'),pz=document.getElementById('pressZone'),sa=document.getElementById('shuffleArea');
@@ -569,9 +628,7 @@ function renderResult(noAnim){
       +(done?'':'<button class="sbtn ghost" data-act="done">标记为已体验</button>')
       +'</div>';
     d.querySelector('[data-act="go"]').addEventListener('click',()=>{
-      S.opened[idx]=true;saveS();
-      window.open(c.link,'_blank');
-      renderResult(true);
+      openStoryInline(idx);
     });
     const db=d.querySelector('[data-act="done"]');
     if(db)db.addEventListener('click',()=>{
@@ -622,12 +679,7 @@ function buildWall(){
       +(c.tag?'<span class="wtag">'+c.tag+'</span>':'')
       +(done?'<span class="wbadge done">已体验</span>':(opened?'<span class="wbadge open">已打开</span>':''))
       +'<div class="wname"><span class="num">'+c.num+'</span><span class="nm">'+c.nm+'</span></div></div></div>';
-    d.addEventListener('click',()=>{
-      S.opened[idx]=true;saveS();
-      const veil=document.getElementById('veil');
-      veil.classList.add('on');
-      setTimeout(()=>{window.open(c.link,'_blank');setTimeout(()=>veil.classList.remove('on'),350)},600);
-    });
+    d.addEventListener('click',()=>{openStoryInline(idx)});
     wall.appendChild(d);
   });
   const fb=document.getElementById('filterBtn');
