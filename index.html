@@ -163,6 +163,64 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #wallEmpty{display:none;text-align:center;padding:60px 0 80px;font-size:14px;color:#8a7040;letter-spacing:.25em}
 #act4 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
 
+/* ---------- THE LETTER 艺术来信 ---------- */
+#letterView{position:fixed;inset:0;z-index:78;display:none;background:radial-gradient(ellipse at 50% 40%,#181008 0%,var(--night) 75%);align-items:center;justify-content:center;flex-direction:column;overflow-y:auto}
+#letterView.show{display:flex}
+#envelopeWrap{display:flex;flex-direction:column;align-items:center;gap:30px;cursor:pointer}
+#envelope{position:relative;width:min(420px,86vw);aspect-ratio:1.75;background:linear-gradient(135deg,#21180f,#171009);border:1px solid rgba(201,168,106,.65);border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(201,168,106,.06);transition:transform .5s ease,box-shadow .5s}
+#envelopeWrap:hover #envelope{transform:translateY(-6px);box-shadow:0 26px 70px rgba(0,0,0,.8),0 0 40px rgba(201,168,106,.18)}
+#envelope::before{content:'';position:absolute;inset:0;background:
+  linear-gradient(52deg,transparent 49.6%,rgba(201,168,106,.35) 49.8%,rgba(201,168,106,.35) 50.4%,transparent 50.6%),
+  linear-gradient(-52deg,transparent 49.6%,rgba(201,168,106,.35) 49.8%,rgba(201,168,106,.35) 50.4%,transparent 50.6%)}
+#seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8865a,#6b4f28 70%);border:2px solid rgba(236,211,154,.6);display:flex;align-items:center;justify-content:center;font-size:26px;color:#f3e9d2;box-shadow:0 4px 18px rgba(0,0,0,.5);font-family:var(--serif)}
+#envTip{font-size:13px;color:#a68d55;letter-spacing:.4em;text-indent:.4em;animation:breath 2.4s ease-in-out infinite}
+#letterSkip{position:fixed;top:24px;right:28px;z-index:82;background:none;border:1px solid rgba(201,168,106,.4);color:#a68d55;font-family:var(--serif);font-size:12px;letter-spacing:.25em;padding:8px 18px;cursor:pointer;border-radius:2px}
+#letterSkip:hover{color:var(--gold-b);border-color:var(--gold-b)}
+#letterPaper{display:none;width:min(640px,92vw);margin:6vh auto;background:linear-gradient(160deg,#f3e9d2,#ece0c2);border-radius:4px;padding:52px 54px 44px;color:#3a2c14;box-shadow:0 24px 80px rgba(0,0,0,.75);position:relative;transform:translateY(40px);opacity:0;transition:all 1s ease}
+#letterPaper.show{transform:none;opacity:1}
+#letterPaper::before{content:'';position:absolute;inset:10px;border:1px solid rgba(138,112,64,.4);pointer-events:none}
+#letterPaper .lpHead{text-align:center;font-size:12px;letter-spacing:.45em;color:var(--gold-d);border-bottom:1px solid rgba(138,112,64,.4);padding-bottom:12px;margin-bottom:24px}
+#letterPaper .lpBody p{font-size:15px;line-height:2.15;margin-bottom:16px;letter-spacing:.04em;opacity:0;transform:translateY(8px);transition:all .8s ease}
+#letterPaper.show .lpBody p{opacity:1;transform:none}
+#letterPaper .lpBody p:nth-child(1){transition-delay:.3s}
+#letterPaper .lpBody p:nth-child(2){transition-delay:.9s}
+#letterPaper .lpBody p:nth-child(3){transition-delay:1.5s}
+#letterPaper .lpBody p:nth-child(4){transition-delay:2.1s}
+#letterPaper .lpBody p:nth-child(5){transition-delay:2.7s}
+#letterPaper .lpBody .lpQ{font-style:italic;color:#6b5320;border-left:2px solid var(--gold);padding-left:14px}
+#letterPaper .lpSign{margin-top:26px;text-align:right;font-size:13px;color:var(--gold-d);letter-spacing:.15em}
+#letterPaper .lpMini{display:flex;gap:14px;justify-content:center;margin:6px 0 22px}
+#letterPaper .lpMini img{width:52px;aspect-ratio:2/3.35;object-fit:cover;border-radius:3px;border:1px solid var(--gold-d);opacity:0;transition:opacity .8s 1.2s}
+#letterPaper.show .lpMini img{opacity:1}
+#letterContinue{margin:30px auto 10px;display:block}
+
+/* ---------- EPILOGUE 尾声 ---------- */
+#act5 .wrap{max-width:860px;margin:0 auto;padding:9vh 5vw 10vh;text-align:center}
+#act5 h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:.3em;color:var(--gold-b);font-weight:400}
+#act5 .eEn{margin-top:12px;font-size:13px;letter-spacing:.3em;color:#8a7040}
+#act5 .eSub{margin-top:22px;font-size:14px;color:#a68d55;letter-spacing:.1em;line-height:2}
+#epCards{display:flex;gap:clamp(12px,2.5vw,26px);justify-content:center;margin:6vh 0 4vh;flex-wrap:wrap}
+.epCard{width:min(140px,26vw)}
+.epCard .epImg{width:100%;aspect-ratio:2/3.35;object-fit:cover;border-radius:8px;border:1px solid rgba(201,168,106,.7);box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.epCard .epPos{margin-top:10px;font-size:11px;color:var(--gold-b);letter-spacing:.25em}
+.epCard .epNm{margin-top:4px;font-size:14px;color:var(--ink);letter-spacing:.15em}
+.epCard .epKw{margin-top:3px;font-size:11px;color:#8a7040}
+#epMeta{font-size:12px;color:#8a7040;letter-spacing:.3em;margin-bottom:5vh}
+.epPanel{background:rgba(20,15,8,.55);border:1px solid rgba(201,168,106,.35);border-radius:12px;padding:26px 30px;text-align:left;margin-bottom:22px}
+.epPanel h4{font-size:13px;letter-spacing:.35em;color:var(--gold-b);font-weight:400;border-bottom:1px solid rgba(201,168,106,.3);padding-bottom:10px;margin-bottom:14px}
+.epPanel p,.epPanel textarea{font-size:14px;line-height:2;color:var(--ink)}
+.epPanel textarea{width:100%;background:rgba(11,8,6,.5);border:1px solid rgba(201,168,106,.4);border-radius:6px;padding:14px;font-family:var(--serif);resize:vertical;min-height:80px;outline:none}
+.epPanel textarea:focus{border-color:var(--gold-b)}
+.epPanel .hint{font-size:12px;color:#8a7040;letter-spacing:.1em;margin-bottom:12px}
+.epRow{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+#act5 .finalRow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+
+/* ---------- JOURNEY POSTCARD 纪念卡 ---------- */
+#postcardView{position:fixed;inset:0;z-index:79;display:none;background:rgba(5,3,1,.94);overflow-y:auto}
+#postcardView.show{display:flex;flex-direction:column;align-items:center;padding:5vh 4vw;gap:22px}
+#pcCanvas{width:min(560px,92vw);height:auto;border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.8);border:1px solid rgba(201,168,106,.4)}
+.pcRow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
 /* ---------- THE CODEX 古典秘典 ---------- */
 #codexView{position:fixed;inset:0;z-index:76;display:none;background:rgba(5,3,1,.92);backdrop-filter:blur(3px);overflow-y:auto}
 #codexView.show{display:flex;align-items:center;justify-content:center;padding:6vh 4vw}
@@ -335,6 +393,77 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
   <p class="foot">ARCANA · 命运之馆</p>
 </section>
 
+<!-- 第五幕 · 尾声 -->
+<section id="act5" class="act">
+  <div class="wrap">
+    <h2>故事结束，回响仍在。</h2>
+    <p class="eEn">THE JOURNEY ENDS, BUT ITS ECHOES REMAIN.</p>
+    <p class="eSub">三张牌，三段旅程。<br>意义来自你对故事的观看与理解。</p>
+    <div id="epCards"></div>
+    <p id="epMeta"></p>
+    <div class="epPanel">
+      <h4>THE READING · 综合解读</h4>
+      <p id="epReading"></p>
+    </div>
+    <div class="epPanel">
+      <h4>THE LETTER · 艺术来信</h4>
+      <p id="epLetterPreview" class="hint"></p>
+      <div class="epRow"><button class="sbtn" id="epOpenLetter">重新展开这封信</button></div>
+    </div>
+    <div class="epPanel">
+      <h4>YOUR THOUGHT · 个人感想</h4>
+      <p class="hint">留下一句话，记录此刻的理解。（可选，仅保存在你的本地档案中）</p>
+      <textarea id="epThought" placeholder="留下一句话，记录此刻的理解。"></textarea>
+      <div class="epRow">
+        <button class="sbtn" id="epSaveThought">保存感想</button>
+        <button class="sbtn ghost" id="epDelThought">删除</button>
+      </div>
+    </div>
+    <div class="epPanel">
+      <h4>JOURNEY ARCHIVE · 纪念卡</h4>
+      <p class="hint">将本次旅程制作为一张可收藏的 ARCANA JOURNEY ARCHIVE 档案卡（PNG）。可选择性附上你的感想。</p>
+      <div class="epRow">
+        <button class="sbtn" id="epPostcard">生成纪念卡</button>
+        <label style="font-size:12px;color:#a68d55;letter-spacing:.1em;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="pcWithThought"> 纪念卡中附上我的感想
+        </label>
+      </div>
+    </div>
+    <div class="epRow" style="justify-content:center">
+      <button class="sbtn" id="epCollectJourney">收藏本次旅程</button>
+    </div>
+    <div class="finalRow">
+      <button class="gbtn" id="epBackArchive">返回古典艺术档案馆</button>
+      <button class="gbtn primary" id="epNewJourney">开启新的三牌旅程</button>
+    </div>
+  </div>
+</section>
+
+<!-- THE LETTER 艺术来信 -->
+<div id="letterView">
+  <button id="letterSkip" style="display:none">跳过动画，直接阅读</button>
+  <div id="envelopeWrap">
+    <div id="envelope"><div id="seal">✦</div></div>
+    <p id="envTip">一封来自命运之馆的信 · 点击开启</p>
+  </div>
+  <div id="letterPaper">
+    <p class="lpHead">A LETTER FROM THE HOUSE OF FATE</p>
+    <div class="lpMini" id="lpMini"></div>
+    <div class="lpBody" id="lpBody"></div>
+    <p class="lpSign" id="lpSign"></p>
+    <button class="gbtn primary" id="letterContinue">前 往 旅 程 尾 声</button>
+  </div>
+</div>
+
+<!-- JOURNEY POSTCARD 纪念卡 -->
+<div id="postcardView">
+  <canvas id="pcCanvas" width="1024" height="1536"></canvas>
+  <div class="pcRow">
+    <button class="sbtn" id="pcExport">导出 PNG</button>
+    <button class="sbtn ghost" id="pcClose">关闭预览</button>
+  </div>
+</div>
+
 <!-- THE CODEX 古典秘典 · 单牌解读 -->
 <div id="codexView">
   <button id="cCodexClose" aria-label="关闭">×</button>
@@ -472,6 +601,10 @@ function show(id,keepScroll){
     document.getElementById('backTxt').textContent=(id==='act4')?'返回选牌':'返 回';
   }
   document.getElementById('musicBtn').classList.toggle('show',true);
+  // 切幕时统一关闭解牌/来信浮层，防止残层遮挡（storyView 有独立逻辑不在此处理）
+  if(id!=='act5'){
+    ['codexView','resonanceView','letterView'].forEach(v=>document.getElementById(v).classList.remove('show'));
+  }
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
   if(document.getElementById('storyView').classList.contains('show')){closeStory();return}
@@ -799,6 +932,7 @@ function openPickPhase(){
   const cr=document.getElementById('chosenRow'),pp=document.getElementById('pickProg'),ph=document.getElementById('pickHint');
   const sc=document.getElementById('pickScroller'),pr=document.getElementById('pickRow');
   cr.style.display='flex';pp.style.display='block';ph.style.display='block';sc.style.display='block';pr.style.display='flex';
+  sc.style.pointerEvents=''; // 恢复上一轮确认翻牌时禁用的交互
   // 三个展示位
   cr.innerHTML='';
   for(let k=0;k<3;k++){
@@ -1124,17 +1258,185 @@ function showResText(title,body,q){
     t.classList.add('show');
   },250);
 }
+/* ================= THE LETTER 艺术来信 ================= */
+function openLetter(){
+  const J=S.lastJourney; if(!J)return;
+  const cs=J.cards.map(i=>CARDS[i]);
+  const R=J.reading;
+  document.getElementById('lpMini').innerHTML=cs.map(c=>'<img src="'+c.img+'" alt="'+c.nm+'">').join('');
+  const body=document.getElementById('lpBody');
+  const paras=[
+    '这一次的旅程，从「'+cs[0].nm+'」的'+cs[0].kw[0]+'开始——'+cs[0].sym,
+    '「'+cs[1].nm+'」站在选择的位置上。它谈论的是'+cs[1].kw.join('、')+'：'+cs[1].sym,
+    '而「'+cs[2].nm+'」是回响——'+cs[2].sym+'故事结束后仍在你心里轻轻作响的，就是它想留给你的东西。',
+    '三张牌放在一起看，讲述的是'+R.synth.replace('综合来看，','').replace('合上三张牌，','').replace('如果把这次旅程读作一幅三联画，它的主题或许是——',''),
+    R.question
+  ];
+  body.innerHTML=paras.map((p,i)=>i===paras.length-1?'<p class="lpQ">'+p+'</p>':'<p>'+p+'</p>').join('');
+  document.getElementById('lpSign').textContent='—— ARCANA · 命运之馆 ｜ Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date;
+  const lv=document.getElementById('letterView');
+  document.getElementById('envelopeWrap').style.display='flex';
+  const paper=document.getElementById('letterPaper');
+  paper.classList.remove('show');paper.style.display='none';
+  document.getElementById('letterSkip').style.display='block';
+  lv.classList.add('show');
+}
+document.getElementById('envelopeWrap').addEventListener('click',()=>{
+  document.getElementById('envelopeWrap').style.display='none';
+  const paper=document.getElementById('letterPaper');
+  paper.style.display='block';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>paper.classList.add('show')));
+});
+document.getElementById('letterSkip').addEventListener('click',()=>{
+  document.getElementById('envelopeWrap').style.display='none';
+  const paper=document.getElementById('letterPaper');
+  paper.style.display='block';paper.classList.add('show');
+  paper.querySelectorAll('.lpBody p').forEach(p=>{p.style.transition='none';p.style.opacity=1;p.style.transform='none'});
+  document.getElementById('lpMini').querySelectorAll('img').forEach(i=>{i.style.transition='none';i.style.opacity=1});
+});
+document.getElementById('letterContinue').addEventListener('click',()=>{
+  document.getElementById('letterView').classList.remove('show');
+  renderEpilogue();
+  show('act5');
+});
+
+/* ================= EPILOGUE 旅程尾声 ================= */
+function renderEpilogue(){
+  const J=S.lastJourney; if(!J)return;
+  const cs=J.cards.map(i=>CARDS[i]);
+  document.getElementById('epCards').innerHTML=cs.map((c,k)=>'<div class="epCard"><img class="epImg" src="'+c.img+'" alt="'+c.nm+'">'
+    +'<div class="epPos">'+POS_NAMES[k][1]+' · '+POS_NAMES[k][2]+'</div>'
+    +'<div class="epNm">'+c.nm+'</div><div class="epKw">'+c.kw.join(' · ')+'</div></div>').join('');
+  document.getElementById('epMeta').textContent='Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date+(J.collected?' · 已收藏':'');
+  const R=J.reading;
+  document.getElementById('epReading').textContent=R.flow.join('。')+'。'+R.link+' '+R.synth;
+  document.getElementById('epLetterPreview').textContent='这封信已为本次旅程写好，随时可以重新展开阅读。';
+  document.getElementById('epThought').value=J.reflection||'';
+  document.getElementById('epCollectJourney').textContent=J.collected?'已收藏 · 取消收藏':'收藏本次旅程';
+}
+document.getElementById('epOpenLetter').addEventListener('click',()=>openLetter());
+document.getElementById('epSaveThought').addEventListener('click',()=>{
+  const v=document.getElementById('epThought').value.trim();
+  if(!S.lastJourney)return;
+  S.lastJourney.reflection=v;saveS();
+  toast(v?'感想已保存至本次旅程档案':'感想已清空',2200);
+});
+document.getElementById('epDelThought').addEventListener('click',()=>{
+  document.getElementById('epThought').value='';
+  if(S.lastJourney){S.lastJourney.reflection='';saveS()}
+  toast('感想已删除',2000);
+});
+document.getElementById('epCollectJourney').addEventListener('click',function(){
+  if(!S.lastJourney)return;
+  S.lastJourney.collected=!S.lastJourney.collected;saveS();
+  this.textContent=S.lastJourney.collected?'已收藏 · 取消收藏':'收藏本次旅程';
+  renderEpilogue();
+});
+document.getElementById('epNewJourney').addEventListener('click',()=>{
+  archiveJourney();show('act2');toast('开启新的三牌旅程',2200);
+});
+document.getElementById('epBackArchive').addEventListener('click',()=>{
+  archiveJourney();wallFilter='all';buildWall();show('act4');
+});
+
+/* ================= JOURNEY POSTCARD 纪念卡（Canvas） ================= */
+function wrapText(ctx,text,x,y,maxW,lh){
+  let line='',yy=y;
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);yy+=lh;line=ch}
+    else line+=ch;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy+lh;
+}
+async function drawPostcard(withThought){
+  const J=S.lastJourney; if(!J)return;
+  const cv=document.getElementById('pcCanvas'),ctx=cv.getContext('2d');
+  const W=1024,H=1536;
+  ctx.fillStyle='#0b0806';ctx.fillRect(0,0,W,H);
+  const grad=ctx.createRadialGradient(W/2,H*0.25,80,W/2,H*0.25,900);
+  grad.addColorStop(0,'rgba(33,24,15,.9)');grad.addColorStop(1,'rgba(11,8,6,1)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#c9a86a';ctx.lineWidth=2;ctx.strokeRect(34,34,W-68,H-68);
+  ctx.strokeStyle='rgba(201,168,106,.45)';ctx.lineWidth=1;ctx.strokeRect(46,46,W-92,H-92);
+  ctx.textAlign='center';ctx.fillStyle='#ecd39a';
+  ctx.font='400 44px "Songti SC","STSong",Georgia,serif';
+  ctx.fillText('A R C A N A',W/2,140);
+  ctx.font='400 20px Georgia,serif';ctx.fillStyle='#8a7040';
+  ctx.fillText('J O U R N E Y   A R C H I V E',W/2,180);
+  ctx.strokeStyle='rgba(201,168,106,.5)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W/2-120,210);ctx.lineTo(W/2+120,210);ctx.stroke();
+  const cw=250,ch=419,gap=36;
+  const total=cw*3+gap*2,sx=(W-total)/2;
+  const cs=J.cards.map(i=>CARDS[i]);
+  const imgs=await Promise.all(cs.map(c=>new Promise(res=>{
+    const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=c.img;
+  })));
+  imgs.forEach((im,i)=>{
+    const x=sx+i*(cw+gap),y=250;
+    if(im)ctx.drawImage(im,x,y,cw,ch);
+    else{ctx.fillStyle='#21180f';ctx.fillRect(x,y,cw,ch)}
+    ctx.strokeStyle='#c9a86a';ctx.lineWidth=1.5;ctx.strokeRect(x,y,cw,ch);
+    ctx.fillStyle='#ecd39a';ctx.font='400 19px "Songti SC","STSong",serif';
+    ctx.fillText(POS_NAMES[i][2],x+cw/2,y+ch+42);
+    ctx.fillStyle='#8a7040';ctx.font='400 15px "Songti SC","STSong",serif';
+    ctx.fillText(cs[i].kw.join(' · '),x+cw/2,y+ch+72);
+  });
+  ctx.textAlign='center';ctx.fillStyle='#ecd39a';ctx.font='400 22px "Songti SC","STSong",serif';
+  ctx.fillText('Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date,W/2,880);
+  ctx.fillStyle='#c8b98f';ctx.font='400 19px "Songti SC","STSong",serif';
+  let endY=wrapText(ctx,J.reading.synth,W/2-160,940,W-320,34);
+  if(withThought&&J.reflection){
+    ctx.fillStyle='#ecd39a';ctx.font='400 17px "Songti SC","STSong",serif';
+    ctx.fillText('· 你的感想 ·',W/2,endY+16);
+    ctx.fillStyle='#c8b98f';
+    endY=wrapText(ctx,'「'+J.reflection+'」',W/2-180,endY+52,W-360,32);
+  }
+  ctx.beginPath();ctx.arc(W/2,H-140,42,0,Math.PI*2);
+  ctx.fillStyle='#171009';ctx.fill();
+  ctx.strokeStyle='#c9a86a';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ecd39a';ctx.font='400 26px "Songti SC","STSong",serif';
+  ctx.fillText('✦',W/2,H-131);
+  ctx.fillStyle='#6e5c39';ctx.font='400 13px "Songti SC","STSong",serif';
+  ctx.fillText('A R C A N A · 命 运 之 馆',W/2,H-62);
+}
+document.getElementById('epPostcard').addEventListener('click',async()=>{
+  await drawPostcard(document.getElementById('pcWithThought').checked);
+  document.getElementById('postcardView').classList.add('show');
+});
+document.getElementById('pcClose').addEventListener('click',()=>document.getElementById('postcardView').classList.remove('show'));
+document.getElementById('pcExport').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.download='ARCANA-JOURNEY-'+String(S.lastJourney?S.lastJourney.no:0).padStart(3,'0')+'.png';
+  a.href=document.getElementById('pcCanvas').toDataURL('image/png');
+  a.click();
+  toast('纪念卡已导出',2200);
+});
+
+/* ================= 完成旅程 → 来信 → 尾声 ================= */
+function archiveJourney(){
+  if(S.lastJourney){
+    if(!S.journeys)S.journeys=[];
+    S.journeys.push(S.lastJourney); // 历史档案（阶段4 MY ARCANA 展示）
+  }
+  S.mode=null;S.pool=[];S.picked=[];S.revealed=null;S.lastReading=null;S.lastJourney=null;
+  saveS();
+}
 document.getElementById('resFinishBtn').addEventListener('click',()=>{
   document.getElementById('resonanceView').classList.remove('show');
   resOpen=false;
-  const veil=document.getElementById('veil');
-  veil.classList.add('on');
-  toast('旅程已收入档案 —— 前往古典艺术档案馆',3000);
-  setTimeout(()=>{
-    S.mode=null;S.pool=[];S.picked=[];S.revealed=null;S.lastReading=null;saveS();
-    wallFilter='all';buildWall();show('act4');
-    setTimeout(()=>veil.classList.remove('on'),400);
-  },1300);
+  if(!S.journeyNo)S.journeyNo=0;
+  S.journeyNo++;
+  const rel=(S.revealed&&S.revealed.length===3)?S.revealed:S.picked.slice(0,3);
+  S.lastJourney={
+    no:S.journeyNo,
+    date:new Date().toISOString().slice(0,10),
+    cards:rel.slice(),
+    reading:S.lastReading?S.lastReading.reading:composeReading(rel),
+    letter:null,reflection:'',collected:false
+  };
+  saveS();
+  openLetter();
 });
 document.getElementById('btnAgain').addEventListener('click',()=>{show('act2');document.getElementById('qbox').value=S.question||""});
 document.getElementById('btnBrowse2').addEventListener('click',()=>{buildWall();show('act4')});
