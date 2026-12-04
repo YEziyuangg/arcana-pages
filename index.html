@@ -290,7 +290,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #codexView.show{display:flex;align-items:center;justify-content:center;padding:6vh 4vw}
 .codexBook{display:flex;width:min(880px,94vw);background:linear-gradient(105deg,#f3e9d2 0%,#efe2c4 48%,#e8d8b8 52%,#f3e9d2 100%);border-radius:6px 14px 14px 6px;box-shadow:0 20px 70px rgba(0,0,0,.75),inset 0 0 60px rgba(138,112,64,.18);position:relative;transform:scaleX(.15);opacity:0;transition:transform .65s cubic-bezier(.3,.7,.3,1),opacity .5s}
 #codexView.show .codexBook{transform:scaleX(1);opacity:1}
-.codexBook::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(rgba(138,112,64,.1),rgba(138,112,64,.55),rgba(138,112,64,.1));z-index:2}
+.codexBook::before{content:'';position:absolute;left:42%;top:14px;bottom:14px;width:2px;background:linear-gradient(rgba(138,112,64,.08),rgba(138,112,64,.45),rgba(138,112,64,.08));z-index:2}
 .codexLeft{flex:0 0 42%;padding:34px 26px;text-align:center;border-right:1px solid rgba(138,112,64,.25)}
 .codexLeft img{width:min(200px,60%);aspect-ratio:2/3.35;object-fit:cover;border-radius:6px;border:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);transition:all .7s .25s ease}
 #codexView.show .codexLeft img{opacity:1;transform:none}
@@ -1534,12 +1534,12 @@ async function drawPostcard(withThought){
   ctx.textAlign='center';ctx.fillStyle='#ecd39a';ctx.font='400 22px "Songti SC","STSong",serif';
   ctx.fillText('Journey No.'+String(J.no).padStart(3,'0')+' · '+J.date,W/2,880);
   ctx.fillStyle='#c8b98f';ctx.font='400 19px "Songti SC","STSong",serif';
-  let endY=wrapText(ctx,J.reading.synth,W/2-160,940,W-320,34);
+  let endY=wrapText(ctx,J.reading.synth,W/2,940,W-480,34);
   if(withThought&&J.reflection){
     ctx.fillStyle='#ecd39a';ctx.font='400 17px "Songti SC","STSong",serif';
     ctx.fillText('· 你的感想 ·',W/2,endY+16);
     ctx.fillStyle='#c8b98f';
-    endY=wrapText(ctx,'「'+J.reflection+'」',W/2-180,endY+52,W-360,32);
+    endY=wrapText(ctx,'「'+J.reflection+'」',W/2,endY+52,W-480,32);
   }
   ctx.beginPath();ctx.arc(W/2,H-140,42,0,Math.PI*2);
   ctx.fillStyle='#171009';ctx.fill();
