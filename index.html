@@ -163,6 +163,37 @@ body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:
 #wallEmpty{display:none;text-align:center;padding:60px 0 80px;font-size:14px;color:#8a7040;letter-spacing:.25em}
 #act4 .foot{text-align:center;padding:0 0 9vh;font-size:12px;letter-spacing:.3em;color:#6e5c39}
 
+
+/* ================= 视觉母题：古金印章 · 精致书签 · 艺术铭牌 ================= */
+/* 印章式主按钮：内嵌细线 + 顶部菱形章点 */
+.gbtn{position:relative;border-radius:0;background:linear-gradient(160deg,rgba(33,24,15,.92),rgba(11,8,6,.88))}
+.gbtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(201,168,106,.32);pointer-events:none;border-radius:1px}
+.gbtn::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--gold);background:var(--night);padding:0 6px;line-height:1}
+.gbtn.primary::before{border-color:rgba(236,211,154,.5)}
+#confirmBtn{position:relative;border-radius:0;background:linear-gradient(160deg,rgba(33,24,15,.92),rgba(11,8,6,.88))}
+#confirmBtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(236,211,154,.45);pointer-events:none}
+#confirmBtn::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--gold-b);background:var(--night);padding:0 6px;line-height:1}
+/* 书签式按钮：底部 V 形缺角（档案馆工具/收藏动作） */
+.wtool{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),50% 100%,0 calc(100% - 9px));padding-bottom:14px;border-radius:0;background:linear-gradient(180deg,rgba(33,24,15,.92),rgba(11,8,6,.85))}
+.wtool:hover{background:linear-gradient(180deg,rgba(52,38,20,.95),rgba(20,14,6,.9))}
+#epCollectJourney{position:relative;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),50% 100%,0 calc(100% - 8px));padding-bottom:16px;background:linear-gradient(180deg,rgba(33,24,15,.7),rgba(11,8,6,.6))}
+/* 艺术铭牌：面板标题两侧延伸金线 */
+.epPanel{border-radius:0;background:linear-gradient(180deg,rgba(24,18,10,.6),rgba(15,11,6,.5))}
+.epPanel h4{display:flex;align-items:center;gap:12px;border-bottom:none;padding-bottom:0;margin-bottom:16px}
+.epPanel h4::before,.epPanel h4::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,168,106,.55))}
+.epPanel h4::after{background:linear-gradient(90deg,rgba(201,168,106,.55),transparent)}
+/* 提示条铭牌化 */
+#toast{border-radius:0;border-left:3px double var(--gold);border-right:3px double var(--gold);background:linear-gradient(180deg,#1c150c,#120d07)}
+#pickProg{display:inline-block;border-top:1px solid rgba(201,168,106,.4);border-bottom:1px solid rgba(201,168,106,.4);padding:5px 26px}
+/* 信笺式输入框：顶部古金细线 + 纸色微调 */
+#qbox,#epThought{border-radius:0;border-top:2px solid var(--gold-d);background:linear-gradient(180deg,rgba(243,233,210,.05),rgba(243,233,210,.015)) ,rgba(20,15,8,.72)}
+/* CODEX 秘典按钮保持印章一致性 */
+.cbtn{border-radius:0;position:relative}
+.cbtn::before{content:'';position:absolute;inset:3px;border:1px solid rgba(236,211,154,.28);pointer-events:none}
+/* 共鸣标签铭牌化 */
+.rtab{border-radius:0;border-top:1px solid rgba(201,168,106,.35);border-bottom:1px solid rgba(201,168,106,.35)}
+.rtab.sel{border-top:1px solid var(--gold-b);border-bottom:1px solid var(--gold-b)}
+
 /* ---------- THE LETTER 艺术来信 ---------- */
 #letterView{position:fixed;inset:0;z-index:78;display:none;background:radial-gradient(ellipse at 50% 40%,#181008 0%,var(--night) 75%);align-items:center;justify-content:center;flex-direction:column;overflow-y:auto}
 #letterView.show{display:flex}
